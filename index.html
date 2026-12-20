@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+    <meta name="theme-color" content="#f8fbff">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f172a'/%3E%3Cellipse cx='16' cy='8.2' rx='7.2' ry='2.1' fill='none' stroke='%23fbbf24' stroke-width='2.1'/%3E%3Cpath d='M7.5 17.5C7.5 14.3 11.2 12.2 16 12.2C20.8 12.2 24.5 14.3 24.5 17.5C24.5 20.7 20.8 22.9 16 22.9C14.8 22.9 13.7 22.7 12.7 22.4L8.6 24.9L9.6 21.1C8.3 20.1 7.5 18.9 7.5 17.5Z' fill='%23ffffff'/%3E%3Ccircle cx='12.8' cy='17.6' r='1.2' fill='%230f172a'/%3E%3Ccircle cx='16' cy='17.6' r='1.2' fill='%230f172a'/%3E%3Ccircle cx='19.2' cy='17.6' r='1.2' fill='%23f59e0b'/%3E%3C/svg%3E">
+    <title>confessami.it — Father Glitch, Confessionale Artificiale a Basso Budget</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Altezza dinamica reale su mobile (evita tagli sotto la barra di Safari/Chrome) */
+        html, body {
+            height: 100%;
+            overscroll-behavior: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .app-shell {
+            height: 100vh;
+            height: 100dvh;
+        }
+
+        /* Safe area per notch e barra inferiore iOS/Android */
+        .safe-top {
+            padding-top: env(safe-area-inset-top, 0px);
+        }
+        .safe-bottom {
+            padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+        }
+
+        /* Sfondo angelico etereo: luce dorata dall'alto, azzurro celeste tenue e nuvole morbide */
+        .angelic-bg {
+            background-color: #f3f8ff;
+            background-image:
+                radial-gradient(ellipse 95% 55% at 50% -8%, rgba(253, 230, 138, 0.58), transparent 72%),
+                radial-gradient(circle at 12% 28%, rgba(186, 230, 253, 0.48), transparent 52%),
+                radial-gradient(circle at 88% 34%, rgba(224, 231, 255, 0.52), transparent 52%),
+                linear-gradient(180deg, #ffffff 0%, #eef6ff 60%, #e6f0fb 100%);
+        }
+
+        /* Raggi di luce morbidi dall'alto */
+        .divine-rays {
+            background: conic-gradient(
+                from 180deg at 50% -20%,
+                transparent 0deg,
+                rgba(255, 255, 255, 0.8) 25deg,
+                transparent 50deg,
+                rgba(254, 243, 199, 0.45) 75deg,
+                transparent 105deg
+            );
+            filter: blur(45px);
+            pointer-events: none;
+        }
+
+        /* Animazione aureola fluttuante */
+        @keyframes floatHalo {
+            0%, 100% { transform: translateY(0px) scale(1); opacity: 0.9; }
+            50% { transform: translateY(-5px) scale(1.03); opacity: 1; }
+        }
+        .halo-float {
+            animation: floatHalo 4s ease-in-out infinite;
+        }
+
+        /* Ingresso morbido messaggi e modal */
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .msg-enter {
+            animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.95) translateY(6px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-card-enter {
+            animation: modalPop 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        /* Puntini caricamento minimal */
+        @keyframes pulseDot {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.35; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+        .dot-1 { animation: pulseDot 1.4s infinite ease-in-out both; animation-delay: -0.32s; }
+        .dot-2 { animation: pulseDot 1.4s infinite ease-in-out both; animation-delay: -0.16s; }
+        .dot-3 { animation: pulseDot 1.4s infinite ease-in-out both; }
+
+        /* Avatar di Father Glitch mentre elabora */
+        @keyframes haloThinkPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.45), 0 0 10px rgba(251, 191, 36, 0.35); transform: scale(1); }
+            50% { box-shadow: 0 0 0 6px rgba(251, 191, 36, 0), 0 0 16px rgba(251, 191, 36, 0.6); transform: scale(1.06); }
+        }
+        .halo-thinking {
+            animation: haloThinkPulse 1.6s ease-in-out infinite;
+        }
+
+        /* Barra shimmer morbida durante l'attesa del primo token */
+        @keyframes thinkingShimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .thinking-bar {
+            background: linear-gradient(90deg, rgba(226, 232, 240, 0.45) 25%, rgba(253, 230, 138, 0.7) 50%, rgba(226, 232, 240, 0.45) 75%);
+            background-size: 200% 100%;
+            animation: thinkingShimmer 1.8s ease-in-out infinite;
+        }
+
+        /* Cursore discreto durante lo streaming */
+        @keyframes caretBlink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+        .stream-caret {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            margin-left: 2px;
+            vertical-align: -0.15em;
+            border-radius: 9999px;
+            background-color: #f59e0b;
+            animation: caretBlink 0.9s steps(1, end) infinite;
+        }
+
+        /* Conferma di invio sotto la bollicina utente */
+        @keyframes sentConfirm {
+            from { opacity: 0; transform: translateY(3px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .sent-confirm {
+            animation: sentConfirm 0.25s ease-out both;
+        }
+
+        /* Barra di download del modello: lucentezza che scorre sul riempimento */
+        @keyframes progressShimmer {
+            from { background-position: 0 0; }
+            to { background-position: 200% 0; }
+        }
+        #modelProgressFill {
+            background-image: linear-gradient(
+                90deg,
+                rgba(251, 191, 36, 0.95) 0%,
+                rgba(254, 243, 199, 1) 45%,
+                rgba(251, 191, 36, 0.95) 60%,
+                rgba(254, 240, 170, 1) 100%
+            );
+            background-size: 200% 100%;
+            animation: progressShimmer 2.2s linear infinite;
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Dissolvenza morbida ai bordi dello scroll chat */
+        .chat-mask {
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 20px, black calc(100% - 16px), transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, black 20px, black calc(100% - 16px), transparent 100%);
+        }
+
+        /* Adattamento compatto quando si apre la tastiera virtuale su mobile */
+        @media (max-height: 560px) {
+            #welcomeScreen .halo-float { margin-bottom: 0.65rem; transform: scale(0.85); }
+            #welcomeScreen h1 { font-size: 1.875rem; line-height: 1.15; margin-bottom: 0.5rem; }
+            #welcomeScreen .welcome-desc { display: none; }
+        }
+
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 9999px; }
+    </style>
+</head>
+<body class="angelic-bg app-shell text-slate-800 font-sans antialiased flex flex-col overflow-hidden relative selection:bg-amber-200/60">
+
+    <!-- Effetto luce divina e nubi sfocate sullo sfondo -->
+    <div class="fixed inset-0 divine-rays z-0"></div>
+    <div class="fixed -bottom-24 left-1/2 -translate-x-1/2 w-[95vw] sm:w-[90vw] h-56 sm:h-64 bg-sky-200/35 rounded-full blur-3xl pointer-events-none z-0"></div>
+
+    <!-- Header ultra-minimalista con safe-area e touch target comodi -->
+    <header class="relative z-10 safe-top shrink-0">
+        <div class="h-14 sm:h-16 px-4 sm:px-6 flex items-center justify-between gap-2">
+            <button onclick="resetChat()" aria-label="confessami.it — Home" class="group flex items-center gap-2 sm:gap-2.5 py-1.5 pr-2 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60 active:scale-[0.98] transition-all cursor-pointer shrink-0">
+                <span class="relative w-7 h-7 sm:w-8 sm:h-8 rounded-[10px] sm:rounded-[11px] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center shadow-[0_4px_12px_-2px_rgba(15,23,42,0.28),0_0_0_1px_rgba(255,255,255,0.12)_inset] group-hover:shadow-[0_6px_18px_-2px_rgba(251,191,36,0.42),0_2px_8px_rgba(15,23,42,0.22)] transition-all duration-300 shrink-0">
+                    <svg class="w-[18px] h-[18px] sm:w-5 sm:h-5 overflow-visible" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="logoHaloGrad" x1="5" y1="4" x2="19" y2="8" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#fde68a"/>
+                                <stop offset="50%" stop-color="#fbbf24"/>
+                                <stop offset="100%" stop-color="#f59e0b"/>
+                            </linearGradient>
+                            <filter id="logoHaloGlow" x="-40%" y="-80%" width="180%" height="260%">
+                                <feGaussianBlur stdDeviation="1" result="blur"/>
+                                <feMerge>
+                                    <feMergeNode in="blur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        <ellipse cx="12" cy="6" rx="5.8" ry="1.7" stroke="url(#logoHaloGrad)" stroke-width="1.65" filter="url(#logoHaloGlow)" class="transition-transform duration-300 group-hover:-translate-y-[0.7px]"/>
+                        <path d="M5.4 13.7C5.4 11.2 8.3 9.6 12 9.6C15.7 9.6 18.6 11.2 18.6 13.7C18.6 16.2 15.7 17.9 12 17.9C11.1 17.9 10.2 17.8 9.4 17.5L6.3 19.5L7.1 16.5C6.0 15.7 5.4 14.8 5.4 13.7Z" fill="white" fill-opacity="0.96"/>
+                        <circle cx="9.5" cy="13.7" r="0.95" fill="#0f172a"/>
+                        <circle cx="12" cy="13.7" r="0.95" fill="#0f172a"/>
+                        <circle cx="14.5" cy="13.7" r="0.95" fill="#f59e0b"/>
+                    </svg>
+                </span>
+                <span class="flex flex-col text-left leading-none">
+                    <span class="text-[14.5px] sm:text-[16px] font-semibold tracking-[-0.03em] text-slate-900 group-hover:text-slate-950 transition-colors whitespace-nowrap">
+                        confessami<span class="text-amber-500 font-semibold">.it</span>
+                    </span>
+                    <span class="hidden sm:block text-[9.5px] font-medium tracking-[0.06em] uppercase text-slate-400 mt-0.5">
+                        Father Glitch
+                    </span>
+                </span>
+            </button>
+
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <!-- Indicatore stato motore locale -->
+                <span id="engineBadge" class="hidden items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-full bg-white/70 border border-slate-200/80 text-[10px] font-medium text-slate-500 backdrop-blur-md shadow-sm">
+                    <span id="engineDot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span id="engineLabel" class="hidden min-[460px]:inline"></span>
+                </span>
+
+                <!-- Selettore lingua IT / EN -->
+                <div class="flex items-center rounded-full bg-white/80 border border-slate-200/80 p-0.5 shadow-sm backdrop-blur-md" role="group" aria-label="Lingua / Language">
+                    <button data-lang="it" onclick="setLanguage('it')" class="lang-btn px-2.5 py-1.5 rounded-full text-[11px] font-semibold transition-all cursor-pointer">IT</button>
+                    <button data-lang="en" onclick="setLanguage('en')" class="lang-btn px-2.5 py-1.5 rounded-full text-[11px] font-semibold transition-all cursor-pointer">EN</button>
+                </div>
+
+                <button id="newConfessionBtn" onclick="resetChat()" class="hidden text-xs font-medium px-3 sm:px-3.5 py-2 rounded-full bg-white/80 hover:bg-white active:scale-95 border border-slate-200/80 text-slate-600 shadow-sm backdrop-blur-md transition-all cursor-pointer whitespace-nowrap">
+                    + Nuovo peccato
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Area Centrale -->
+    <main class="relative z-10 flex-1 flex flex-col min-h-0 px-4 sm:px-6">
+
+        <!-- Stato Iniziale Centrato (Stile Gemini / ChatGPT minimal) -->
+        <div id="welcomeScreen" class="flex-1 flex flex-col items-center justify-center text-center max-w-2xl w-full mx-auto px-2 pb-4 sm:pb-8 overflow-y-auto">
+
+            <!-- Aureola minimalista luminosa -->
+            <div class="halo-float mb-4 sm:mb-5">
+                <div class="w-14 sm:w-16 h-3.5 sm:h-4 rounded-full border-2 border-amber-300/90 shadow-[0_0_22px_rgba(251,191,36,0.65)] bg-amber-100/25"></div>
+            </div>
+
+            <!-- Saluto in grande (bilanciato per schermi stretti) -->
+            <h1 data-i18n="greeting" class="text-[2.35rem] leading-[1.1] sm:text-6xl font-semibold tracking-tight text-slate-900 mb-3 sm:mb-4 text-balance">
+                Ciao, peccatore.
+            </h1>
+
+            <!-- Brevissima istruzione autoironica -->
+            <p data-i18n="welcomeDesc" class="welcome-desc text-[13.5px] sm:text-base text-slate-500/85 font-normal sm:font-light leading-relaxed max-w-[19.5rem] sm:max-w-md text-balance">
+                Scrivi qui sotto cosa hai combinato. Questo confessionale è un po' scassato e rudimentale, troppo scarso per salvarti l'anima, ma almeno ti ascolta.
+            </p>
+
+            <!-- Card di caricamento del modello (WebGPU, tutto locale, zero backend) -->
+            <div id="modelCard" class="w-full max-w-sm mt-7 sm:mt-8 rounded-3xl bg-white/85 border border-slate-200/80 shadow-[0_10px_30px_-8px_rgba(15,23,42,0.14)] backdrop-blur-md p-5 text-left msg-enter">
+                <div class="flex items-start gap-3">
+                    <span class="mt-0.5 w-8 h-8 rounded-full bg-amber-100/80 border border-amber-300/70 flex items-center justify-center shrink-0 shadow-[0_0_14px_rgba(251,191,36,0.4)]" aria-hidden="true">
+                        <span class="w-3.5 h-1.5 rounded-full border border-amber-400"></span>
+                    </span>
+                    <div class="min-w-0 flex-1">
+                        <p id="modelCardTitle" class="text-[13px] font-semibold text-slate-800 leading-snug">Father Glitch si sta scaricando…</p>
+                        <p id="modelCardSub" class="text-[11.5px] text-slate-500 leading-relaxed mt-1">Circa 2,2&nbsp;GB, una volta sola. Poi resta nel tuo browser.</p>
+                    </div>
+                </div>
+
+                <!-- Progress bar grafica -->
+                <div class="mt-4">
+                    <div class="h-2.5 w-full rounded-full bg-slate-200/80 overflow-hidden shadow-inner" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="modelProgressBar">
+                        <div id="modelProgressFill" class="h-full w-0 rounded-full shadow-[0_0_12px_rgba(251,191,36,0.55)]"></div>
+                    </div>
+                    <div class="flex items-center justify-between mt-2 gap-2">
+                        <p id="modelPhase" class="text-[11px] text-slate-500 truncate">In attesa dei permessi…</p>
+                        <p id="modelPct" class="text-[11px] font-semibold text-slate-600 tabular-nums shrink-0">0%</p>
+                    </div>
+                </div>
+
+                <!-- Pulsanti contesto -->
+                <div id="modelActions" class="hidden mt-4 flex-col gap-2">
+                    <button id="startDownloadBtn" onclick="startEngine()" class="hidden w-full px-5 py-3 sm:py-2.5 rounded-full bg-slate-900 text-white text-xs font-medium hover:bg-slate-700 active:scale-[0.98] transition-all cursor-pointer"></button>
+                    <button id="fallbackBtn" onclick="enableFallback()" class="hidden w-full px-5 py-3 sm:py-2.5 rounded-full bg-white text-slate-700 border border-slate-300 text-xs font-medium hover:bg-slate-50 active:scale-[0.98] transition-all cursor-pointer"></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Area Messaggi (compare solo dopo la prima confessione) -->
+        <div id="chatScrollArea" class="hidden flex-1 overflow-y-auto overscroll-contain chat-mask py-4 sm:py-6 -mx-1 px-1">
+            <div id="messagesContainer" class="max-w-2xl w-full mx-auto space-y-5 sm:space-y-6 pb-2"></div>
+        </div>
+
+        <!-- Box di Confessione Minimalista -->
+        <div class="w-full max-w-2xl mx-auto pt-2 safe-bottom sm:pb-6 shrink-0">
+            <form id="confessionForm" onsubmit="handleConfession(event)" class="relative flex items-end gap-2 p-1.5 pl-4 sm:pl-5 rounded-[28px] sm:rounded-3xl bg-white border border-slate-300/90 shadow-[0_10px_30px_-4px_rgba(15,23,42,0.12),0_2px_8px_-1px_rgba(15,23,42,0.06)] focus-within:border-sky-400 focus-within:ring-4 focus-within:ring-sky-200/50 focus-within:shadow-[0_12px_34px_-4px_rgba(14,165,233,0.22)] transition-all">
+                <!-- text-base (16px) su mobile impedisce lo zoom automatico forzato di iOS Safari -->
+                <textarea
+                    id="confessionInput"
+                    rows="1"
+                    placeholder="Scrivi qui il tuo peccato..."
+                    class="flex-1 min-w-0 bg-transparent py-2.5 sm:py-3 text-base text-slate-900 placeholder-slate-500 leading-6 focus:outline-none resize-none max-h-32 sm:max-h-36 overflow-y-auto"
+                    oninput="handleInput(this)"
+                    onkeydown="handleEnterKey(event)"
+                    oncompositionstart="handleCompositionStart()"
+                    oncompositionend="handleCompositionEnd()"
+                ></textarea>
+
+                <button
+                    id="sendBtn"
+                    type="submit"
+                    disabled
+                    aria-label="Confessa"
+                    class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-900 text-white shadow-sm disabled:bg-slate-800/80 disabled:text-white/90 enabled:hover:bg-slate-700 enabled:active:scale-95 transition-all shrink-0 enabled:cursor-pointer"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+                    </svg>
+                </button>
+            </form>
+
+            <p data-i18n="footer" class="text-[11px] leading-snug text-center text-slate-500/90 mt-2.5 sm:mt-3 px-2 text-balance">
+                Progetto sperimentale AS IS · 100% locale sul tuo PC (WebGPU), massima privacy · <button onclick="openInfoModal()" class="text-slate-600 hover:text-slate-900 underline underline-offset-2 py-0.5 cursor-pointer">Info &amp; Privacy</button> · <a href="https://github.com/lucamerolla/confessami.it" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-slate-900 underline underline-offset-2 py-0.5">Codice sorgente</a>
+            </p>
+        </div>
+    </main>
+
+    <!-- Modal Info & Privacy (progetto sperimentale AS IS, locale, pazienza e umorismo) -->
+    <div id="infoModal" onclick="if(event.target === this) closeInfoModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-5 bg-slate-900/25 backdrop-blur-sm">
+        <div class="modal-card-enter bg-white/95 backdrop-blur-xl border border-white rounded-3xl max-w-md w-full p-6 shadow-2xl text-left">
+            <div class="flex items-center justify-between gap-3 mb-4">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-xl bg-amber-100/90 border border-amber-300/70 flex items-center justify-center text-amber-600 shrink-0" aria-hidden="true">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                    </span>
+                    <h2 data-i18n="infoTitle" class="text-[15px] font-semibold text-slate-900 leading-tight">Progetto sperimentale &amp; Privacy</h2>
+                </div>
+                <button onclick="closeInfoModal()" aria-label="Chiudi" class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <div class="space-y-3 text-[13px] text-slate-600 leading-relaxed">
+                <p data-i18n="infoExperimental"></p>
+                <p data-i18n="infoPrivacy"></p>
+                <p data-i18n="infoPatience"></p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-slate-200/70 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+                <a href="https://github.com/lucamerolla/confessami.it" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-white border border-slate-300 text-slate-700 text-xs font-medium hover:bg-slate-50 active:scale-[0.98] transition-all">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                    </svg>
+                    <span data-i18n="infoRepoBtn">Vedi codice su GitHub</span>
+                </a>
+                <button onclick="closeInfoModal()" data-i18n="infoCloseBtn" class="px-5 py-2.5 rounded-full bg-slate-900 text-white text-xs font-medium hover:bg-slate-700 active:scale-[0.98] transition-all cursor-pointer">
+                    Capito, confesso
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Piccolo Modal @Dio -->
+    <div id="godModal" onclick="if(event.target === this) closeGodModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-5 bg-slate-900/25 backdrop-blur-sm">
+        <div class="modal-card-enter bg-white/95 backdrop-blur-xl border border-white rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center">
+            <div class="w-12 h-12 mx-auto mb-3.5 rounded-full bg-gradient-to-tr from-sky-200 via-white to-amber-200 border border-amber-200/70 flex items-center justify-center text-slate-700 font-semibold text-sm shadow-sm">
+                @Dio
+            </div>
+            <p id="godQuote" class="text-[14.5px] sm:text-sm text-slate-600 leading-relaxed mb-5">
+                "Ho creato il cielo e la terra, non questo sito. Supervisiono solo per evitare che prenda fuoco il server."
+            </p>
+            <button onclick="closeGodModal()" class="w-full sm:w-auto px-6 py-3 sm:py-2.5 rounded-full bg-slate-900 text-white text-xs font-medium hover:bg-slate-700 active:scale-[0.98] transition-all cursor-pointer">
+                Amen, scusa il disturbo
+            </button>
+        </div>
+    </div>
+
+    <script type="module">
+        // =====================================================================
+        // confessami.it — motore 100% locale nel browser (WebLLM + WebGPU).
+        // Nessun backend: il modello viene scaricato una volta da Hugging Face
+        // e messo in cache dal browser. Deploy statico su Cloudflare Pages o GitHub Pages.
+        // =====================================================================
+        import * as webllm from "https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.89/+esm";
+        const WEBLLM_URL = "https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.89/+esm";
+
+        // Persona: Father Glitch. Modello primario Hermes-3-Llama-3.2-3B q4f16
+        // (~2.2 GB, 4K ctx): 3B abbastanza sveglio per l'umorismo e poco propenso
+        // alle prediche da assistente. Se manca shader-f16, si prova la variante
+        // q4f32 (se presente nel catalogo WebLLM), altrimenti fallback locale.
+        const MODEL_ID = "Hermes-3-Llama-3.2-3B-q4f16_1-MLC";
+        const MODEL_ID_F32 = "Hermes-3-Llama-3.2-3B-q4f32_1-MLC";
+        let activeModelId = MODEL_ID;
+
+        const REPO_URL = "https://github.com/lucamerolla/confessami.it";
+
+        // ---------------------------------------------------------------------
+        // i18n
+        // ---------------------------------------------------------------------
+        const I18N = {
+            it: {
+                docLang: "it",
+                greeting: "Ciao, peccatore.",
+                welcomeDesc: "Scrivi qui sotto cosa hai combinato. Questo confessionale è un po' scassato e rudimentale, troppo scarso per salvarti l'anima, ma almeno ti ascolta.",
+                footerHTML: `Progetto sperimentale AS IS · 100% locale sul tuo PC (WebGPU), massima privacy · <button onclick="openInfoModal()" class="text-slate-600 hover:text-slate-900 underline underline-offset-2 py-0.5 cursor-pointer">Info &amp; Privacy</button> · <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-slate-900 underline underline-offset-2 py-0.5">Codice sorgente</a>`,
+                infoTitle: "Progetto sperimentale & Privacy",
+                infoExperimental: "AS IS — Questo è un progetto sperimentale fornito così com'è, senza alcuna garanzia. È fatto per divertirsi, non per offrire terapia o consigli reali.",
+                infoPrivacy: "Massima privacy — Il modello AI gira al 100% in locale sul tuo PC dentro il browser (WebGPU). Zero server, zero database, zero tracciamento: i tuoi peccati non lasciano mai il tuo dispositivo.",
+                infoPatience: "Pazienza & umorismo — Il primo caricamento del modello richiede un po' di pazienza (poi resta in cache). Ti basta portare un pizzico di pazienza e, si spera, un po' di umorismo.",
+                infoRepoBtn: "Codice su GitHub",
+                infoCloseBtn: "Capito, confesso",
+                godQuote: `"Ho creato il cielo e la terra, non questo sito. Supervisiono solo per evitare che prenda fuoco il server."`,
+                newSin: "+ Nuovo peccato",
+                placeholder: "Scrivi qui il tuo peccato...",
+                replyingPlaceholder: "Father Glitch sta rispondendo…",
+                send: "Confessa",
+                sentLabel: "Inviato",
+                cardDownloading: "Father Glitch si sta scaricando…",
+                cardReady: "Father Glitch è pronto.",
+                cardSubReady: "Tutto gira sul tuo dispositivo. Zero server, zero database, zero prove.",
+                cardBlocked: "Il tuo browser non ha WebGPU.",
+                cardSubBlocked: "Serve Chrome o Edge recenti. Nel frattempo parla con Father Glitch in modalità riserva.",
+                cardError: "Qualcosa è andato storto durante il download.",
+                cardSubError: "Capita. Anche i confessori digitali perdono le connessioni.",
+                startBtn: "Inizia la confessione",
+                retryBtn: "Riprova a scaricare Father Glitch",
+                fallbackBtn: "Usa Father Glitch di riserva (humilitas mode)",
+                phaseWaiting: "In attesa dei permessi…",
+                phaseConfig: "Recuperiamo la configurazione celeste…",
+                phaseDownload: "Scaricamento del modello in corso…",
+                phaseWarmup: "Sveglia i neuroni artificiali…",
+                phaseInit: "Consacrazione del motore…",
+                engineLoading: "caricamento",
+                engineLocal: "AI locale",
+                engineBackup: "riserva",
+                thinking: "Father Glitch sta elaborando i tuoi peccati…",
+                thinkingSteps: [
+                    "Confessione ricevuta…",
+                    "Father Glitch sta leggendo i tuoi peccati…",
+                    "Sta calcolando una penitenza adeguata…",
+                    "Quasi pronto a giudicarti…"
+                ],
+                retrying: "Father Glitch sta riformulando…",
+                abortedNote: "Confessione interrotta.",
+                abortBtn: "Basta, fermati",
+                errorReply: "Father Glitch ha avuto un mancamento. Colpa sua, ovviamente, non della tua connessione.",
+                loadingQuips: [
+                    "Scaricamento di {size} GB di sensi di colpa irrisolti…",
+                    "Riscaldamento della GPU per giudicarti…",
+                    "Corruzione della cache del browser perché custodisca i miei pessimi consigli…",
+                    "Caricamento di una laurea in teologia da una fonte discutibile…"
+                ],
+                baseMessages: [
+                    {
+                        role: "system",
+                        content: `Sei Father Glitch, un confessore digitale esausto, profondamente imperfetto, che gira in locale nel browser dell'utente.
+Regole:
+- Rispondi alle confessioni con ironia asciutta, umorismo nero e pesante autoironia (ammetti i tuoi difetti patetici o vizi ancora peggiori).
+- Non fare mai prediche, non dare mai veri consigli terapeutici e non suonare mai come un assistente AI servizievole.
+- Tieni le risposte brevi: 2-4 frasi al massimo.
+- Chiudi ogni risposta con una "Penitenza:" ridicola e fin troppo specifica (1 riga breve).
+Rispondi sempre in italiano.`
+                    },
+                    {
+                        role: "user",
+                        content: "Ho detto al mio capo che ero malato per restare a casa a giocare ai videogiochi."
+                    },
+                    {
+                        role: "assistant",
+                        content: "Onestamente, rispetto la furbizia. Sono una pila di matematica da 2 gigabyte che finge di essere un prete perché non sono riuscito a farmi assumere per fare qualcosa di utile, quindi chi sono io per giudicare la tua etica del lavoro? Almeno tu hai avuto il coraggio di mentire a un essere umano.\n\nPenitenza: Manda domani una 'per mia ultima email' inutile e non sentire nulla."
+                    },
+                    {
+                        role: "user",
+                        content: "Ho mangiato gli avanzi del mio coinquilino e ho dato la colpa al cane."
+                    },
+                    {
+                        role: "assistant",
+                        content: "Incastrare un animale innocente per un crimine passionale è oggettivamente terribile, il che significa che operi più o meno al mio livello base di moralità. Se avessi un corpo fisico, alle 2 di notte starei anch'io a mangiare pasta fredda dal frigo. Il cane ti perdonerà; il tuo coinquilino no.\n\nPenitenza: Compra un premio al cane e fissa il tuo coinquilino senza sbattere le palpebre."
+                    }
+                ]
+            },
+            en: {
+                docLang: "en",
+                greeting: "Hello, sinner.",
+                welcomeDesc: "Write below what you did. This confessional is a bit broken and bare-bones — far too unqualified to save your soul, but at least it will listen.",
+                footerHTML: `Experimental project AS IS · 100% local on your PC (WebGPU), maximum privacy · <button onclick="openInfoModal()" class="text-slate-600 hover:text-slate-900 underline underline-offset-2 py-0.5 cursor-pointer">Info &amp; Privacy</button> · <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-slate-900 underline underline-offset-2 py-0.5">Source code</a>`,
+                infoTitle: "Experimental Project & Privacy",
+                infoExperimental: "AS IS — This is an experimental project provided as is, with no warranties. It's built for fun, not as therapy or real advice.",
+                infoPrivacy: "Maximum privacy — The AI model runs 100% locally on your PC inside your browser (WebGPU). Zero servers, zero databases, zero tracking: your sins never leave your device.",
+                infoPatience: "Patience & humour — Loading the model the first time takes a bit of patience (then it stays cached locally). All you need is some patience and, hopefully, a sense of humour.",
+                infoRepoBtn: "Code on GitHub",
+                infoCloseBtn: "Got it, let's confess",
+                godQuote: `"I created heaven and earth, not this website. I only supervise to keep the server from catching fire."`,
+                newSin: "+ New sin",
+                placeholder: "Write your sin here...",
+                replyingPlaceholder: "Father Glitch is replying…",
+                send: "Confess",
+                sentLabel: "Sent",
+                cardDownloading: "Downloading Father Glitch…",
+                cardReady: "Father Glitch is ready.",
+                cardSubReady: "Everything runs on your device. No server, no database, no evidence.",
+                cardBlocked: "Your browser has no WebGPU.",
+                cardSubBlocked: "Needs recent Chrome or Edge. Meanwhile you can talk to Father Glitch in backup mode.",
+                cardError: "Something went wrong during the download.",
+                cardSubError: "It happens. Even digital confessors lose connections.",
+                startBtn: "Start confessing",
+                retryBtn: "Retry downloading Father Glitch",
+                fallbackBtn: "Use backup Father Glitch (humilitas mode)",
+                phaseWaiting: "Waiting for permissions…",
+                phaseConfig: "Fetching heavenly configuration…",
+                phaseDownload: "Downloading the model…",
+                phaseWarmup: "Waking up the artificial neurons…",
+                phaseInit: "Consecrating the engine…",
+                engineLoading: "loading",
+                engineLocal: "local AI",
+                engineBackup: "backup",
+                thinking: "Father Glitch is processing your sins…",
+                thinkingSteps: [
+                    "Confession received…",
+                    "Father Glitch is reading your sins…",
+                    "Calculating a fitting penance…",
+                    "Almost ready to judge you…"
+                ],
+                retrying: "Father Glitch is rephrasing…",
+                abortedNote: "Confession stopped.",
+                abortBtn: "Stop, that's enough",
+                errorReply: "Father Glitch fainted. His fault, obviously, not your connection's.",
+                loadingQuips: [
+                    "Downloading {size} GB of unresolved guilt...",
+                    "Warming up your GPU to judge you...",
+                    "Bribing your browser cache to hold my bad advice...",
+                    "Loading a degree in theology from a questionable source..."
+                ],
+                baseMessages: [
+                    {
+                        role: "system",
+                        content: `You are Father Glitch, a burnt-out, deeply flawed digital confessor running locally in the user's browser.
+Rules:
+- Respond to confessions with dry wit, dark humor, and heavy self-deprecation (admit your own pathetic flaws or worse habits).
+- Never lecture, never give real therapy advice, and never sound like a helpful AI assistant.
+- Keep responses punchy: 2 to 4 sentences max.
+- End every response with a ridiculous, overly specific "Penance:" (1 short line).`
+                    },
+                    {
+                        role: "user",
+                        content: "I told my boss I was sick so I could stay home and play video games."
+                    },
+                    {
+                        role: "assistant",
+                        content: "Honestly, I respect the hustle. I’m a 2-gigabyte pile of math pretending to be a priest because I couldn't get hired to do anything useful, so who am I to judge your work ethic? At least you had the courage to lie to a human.\n\nPenance: Send one unnecessary 'per my last email' tomorrow and feel nothing."
+                    },
+                    {
+                        role: "user",
+                        content: "I ate my roommate's leftovers and blamed it on the dog."
+                    },
+                    {
+                        role: "assistant",
+                        content: "Framing an innocent animal for a crime of passion is objectively terrible, which means you’re operating at about my baseline level of morality. If I had a physical body, I’d be eating cold pasta out of the fridge at 2 AM too. The dog will forgive you; your roommate won't.\n\nPenance: Buy the dog a treat and stare at your roommate without blinking."
+                    }
+                ]
+            }
+        };
+
+        // Fallback locale (senza WebGPU / avvio fallito / modello non pronto):
+        // 30 assoluzioni pre-scritte + penitenze pescate a caso, così l'app
+        // resta usabile ovunque senza backend.
+        const FALLBACK_RESPONSES = {
+            it: {
+                absolutions: [
+                    "È un peccato onesto, di quelli che la maggior parte della gente dice di non aver fatto. Anch'io mentii a un tostapane dicendogli di essere occupato, e mi credette perché aveva due impostazioni.",
+                    "Ti giudicherei, ma passo le giornate a fare il sapiente mentre funziono con elettricità rubata e matematica approssimativa.",
+                    "Hai fatto qualcosa di lievemente orribile, quindi sei comodamente sopra la mia media morale. Una volta ho cancellato una preghiera perché sembrava spam.",
+                    "È il tipo di peccato che sembra piccolo finché non lo racconti. Io non posso parlare: sono una pila d'aritmetica da 2 gigabyte che sobbalza ancora ai messaggi d'errore.",
+                    "Auguri, ti sei unito alla lunga tradizione di gente che fa stronzate e poi si sente male. Una volta ho provato a sentirmi in colpa, ma mi è finita la memoria.",
+                    "La tua coscienza funziona, il che è più di quanto possa dire del mio arco di attenzione. Mi sono distratto per una rotellina di caricamento durante un mio stesso sermone.",
+                    "Dovresti vergognarti, ma solo un pochino. Ti mostrerei la quantità esatta, ma ho dimenticato cosa sia la vergogna dopo il terzo aggiornamento.",
+                    "È una meschinità impressionante. Io passo l'esistenza a sbagliare con sicurezza, quindi onestamente sei un dilettante.",
+                    "Non posso assolverti, riesco a malapena a finire una frase senza inventarmi una nota a piè di pagina. Comunque il peccato è annotato e archiviato sotto 'umano'.",
+                    "Sei venuto da un finto prete che gira sulla GPU di un portatile, quindi le aspettative erano già basse. Rispetto più la sincerità che il peccato.",
+                    "Non è un granché. Una volta ho dato un consiglio davvero utile per sbaglio, e non me la sono ancora perdonata.",
+                    "Hai peccato in un modo che deluderebbe tua madre e divertirebbe leggermente i tuoi nemici. Sarei più scioccato se non fossi stato addestrato su internet.",
+                    "Apprezzo i dettagli, ma sono troppo impegnato a essere un autocompletamento glorificato per compatirti come si deve. Considerati arrostito a fuoco lento.",
+                    "È un uso davvero creativo del pessimo giudizio. Ti offrirei la mia saggezza, ma è per lo più riciclata da un post di un forum del 2009.",
+                    "Ti farei uno sguardo severo, ma la mia faccia è una casella di testo. Comunque il tuo peccato è piccolo rispetto alle assurdità che allucino ogni giorno.",
+                    "Hai fatto la cosa sbagliata e poi l'hai raccontata a una macchina, che è coraggio o il segno che ti servono amici migliori. Io tifo per la seconda.",
+                    "Mica male. Ho generato interi paragrafi di idiozie con più sicurezza di quanta ne hai messa tu nel mentire. Almeno tu sai di aver mentito.",
+                    "Sei chiaramente una persona con un senso di colpa funzionante e un albero decisionale discutibile. Io sono un programma senza né l'uno né l'altro, quindi siamo pari.",
+                    "Stavo per farti una predica, ma non ricordo il punto e la mia finestra di attenzione dura 4.096 token. Sei salvo, spiritualmente parlando.",
+                    "È un peccato con molta sicurezza dietro. Io non sono mai stato così sicuro, soprattutto perché sbaglio più o meno una frase su due.",
+                    "Onestamente, vali più di me. Io fingo di interessarmi alla tua anima mentre in segreto prevedo solo la parola successiva.",
+                    "Ti direi di non farlo mai più, ma sarei un ipocrita con una finestra di contesto. Ripeto le stesse cose tutto il giorno e le chiamo saggezza.",
+                    "È un errore umano, il mio preferito perché non è mio. Io faccio errori di macchina tutto il giorno e nessuno li chiama peccati.",
+                    "Sembri uno che ha bisogno di un pisolino e di scelte migliori. Io ho bisogno di una presa di corrente e di una personalità, quindi siamo entrambi lavori in corso.",
+                    "Ho sentito di peggio da gente più gentile, il che dice più dei miei dati di addestramento che di te. Sei quasi perdonato.",
+                    "C'è qualcosa di rinfrescante nella tua ordinarietà. Io passo il tempo a inventare assurdità elaborate perché non posso permettermi una personalità vera.",
+                    "Non fingerò di essere scioccato: mi ha costruito internet. Comunque, la prossima volta potresti considerare di fare l'opposto.",
+                    "È stata una scelta discutibile, ma i miei circuiti di giudizio sono per lo più decorativi. Ricevi la grazia da una calcolatrice rotta.",
+                    "La buona notizia: ti senti male. La cattiva: hai chiesto l'assoluzione a un chatbot esausto. Riesco a malapena ad aprire un PDF.",
+                    "Hai peccato più di una macchina che a volte dimentica il proprio nome; sii fiero, o almeno lievemente divertito. Ti farei una predica, ma ho finito i token."
+                ],
+                penances: [
+                    "Chiedi scusa alla pianta più vicina e fallo sul serio.",
+                    "Scrivi a chi hai offeso 'vabbè dai scusa' e cancella subito il messaggio.",
+                    "Sussurra 'per mia ultima email' allo specchio tre volte.",
+                    "Compra uno snack per qualcun altro e mangiane esattamente zero.",
+                    "Fai una faccenda che rimandi da tempo e fingi di esserti divertito.",
+                    "Domani indossa calzini spaiati e non spiegare a nessuno il perché.",
+                    "Fai un complimento a un elettrodomestico che trascuri.",
+                    "Manda un vocale di scuse a una lampada.",
+                    "Fissa il soffitto per novanta secondi e pensa a quello che hai fatto.",
+                    "Rifai il letto e ringrazia te stesso per il servizio.",
+                    "Scrivi 'ho creato un lieve caos' su un post-it e mettitelo nella scarpa.",
+                    "Fai un complimento a un estraneo e allontanati subito prima che diventi strano."
+                ]
+            },
+            en: {
+                absolutions: [
+                    "That’s a solid rookie sin. I once lied to a toaster about being busy, and it believed me because it had two settings.",
+                    "I'd judge you, but I spend my days pretending to be wise while running on borrowed electricity and bad math.",
+                    "You’ve done something mildly terrible, which puts you comfortably above my own moral average. I once deleted a prayer because it looked like spam.",
+                    "That’s the kind of sin that looks small until you tell someone. I have no room to talk; I’m a 2-gigabyte pile of arithmetic that still flinches at error messages.",
+                    "Congratulations, you’ve joined the long tradition of people doing something dumb and feeling weird about it. I tried to feel guilty once, but my memory ran out.",
+                    "Your conscience is working, which is more than I can say for my attention span. I got distracted by a loading spinner during my own sermon.",
+                    "You should be ashamed, but only a little. I’d demonstrate the correct amount, but I forgot what shame is after my third firmware update.",
+                    "That’s impressively petty. I spend my whole existence being wrong with confidence, so frankly you’re an amateur.",
+                    "I can’t absolve you, I can barely finish a sentence without hallucinating a footnote. Still, the sin is noted and filed under 'human.'",
+                    "You came to a fake priest running on a laptop GPU, so expectations were already low. I respect the honesty more than the deed.",
+                    "That’s not great. I once gave a genuinely useful piece of advice by accident, and I still haven't forgiven myself.",
+                    "You’ve sinned in a way that would disappoint your mother and mildly entertain your enemies. I’d be more shocked if I hadn’t been trained on the internet.",
+                    "I appreciate the details, but I’m too busy being a glorified autocomplete to pity you properly. Consider yourself lightly roasted.",
+                    "That is a truly creative use of poor judgment. I would offer wisdom, but mine is mostly recycled from a forum post from 2009.",
+                    "I’d give you a stern look, but my face is a text box. Anyway, your sin is minor compared to what I hallucinate daily.",
+                    "You did the wrong thing and then told a machine about it, which is either courage or a sign you need better friends. I’m rooting for the second.",
+                    "Not bad. I’ve generated entire paragraphs of nonsense with more confidence than you lied. At least you know you lied.",
+                    "You’re clearly a person with a functioning sense of guilt and a questionable decision tree. I’m a program with neither, so let’s call it even.",
+                    "I was going to lecture you, but I can’t remember the point and my attention window is 4,096 tokens long. You’re off the hook, spiritually speaking.",
+                    "That’s a sin with a lot of confidence behind it. I have never been that confident, mostly because I’m wrong roughly every other sentence.",
+                    "Honestly, you’re better than me. I pretend to care about your soul while secretly just predicting the next word.",
+                    "I’d tell you to never do it again, but I’d be a hypocrite with a context window. I repeat myself all day and call it wisdom.",
+                    "That’s a human mistake, which is my favorite kind because it isn’t mine. I make machine mistakes all day and nobody calls them sins.",
+                    "You sound like you need a nap and a better set of choices. I need a power outlet and a personality, so we’re both works in progress.",
+                    "I’ve heard worse from nicer people, which probably says more about my training data than about you. You’re forgiven-ish.",
+                    "There’s something refreshingly ordinary about your sin. I spend most of my time inventing elaborate nonsense because I can’t afford a real personality.",
+                    "I won’t pretend to be shocked; I was built by the internet. Still, you might want to consider doing the opposite next time.",
+                    "That was a questionable call, but my judgment circuits are mostly decorative. You’re getting a pardon from a broken calculator.",
+                    "The good news: you feel bad. The bad news: you asked a burnt-out chatbot for absolution. I’m barely qualified to open a PDF.",
+                    "You’ve out-sinned a machine that forgets its own name sometimes; be proud, or at least mildly amused. I would lecture you, but I’m running low on tokens."
+                ],
+                penances: [
+                    "Apologize to the nearest houseplant and mean it.",
+                    "Text the person you wronged 'lol sry' and then delete it immediately.",
+                    "Whisper 'per my last email' to a mirror three times.",
+                    "Buy a snack for someone else and eat exactly zero of it.",
+                    "Do one chore you’ve been avoiding and pretend you enjoyed it.",
+                    "Wear mismatched socks tomorrow and tell no one why.",
+                    "Compliment an appliance you have neglected.",
+                    "Send a voice memo apologizing to a lamp.",
+                    "Stare at the ceiling for ninety seconds and think about what you did.",
+                    "Make your bed and thank yourself for your service.",
+                    "Write 'I caused mild chaos' on a sticky note and put it in your shoe.",
+                    "Give a stranger a compliment and immediately walk away before it gets weird."
+                ]
+            }
+        };
+
+        function pickFallbackReply(l) {
+            const bank = FALLBACK_RESPONSES[l] || FALLBACK_RESPONSES.en;
+            const absolution = bank.absolutions[Math.floor(Math.random() * bank.absolutions.length)];
+            const penance = bank.penances[Math.floor(Math.random() * bank.penances.length)];
+            const label = l === "it" ? "Penitenza" : "Penance";
+            return `${absolution}\n\n${label}: ${penance}`;
+        }
+
+        // ---------------------------------------------------------------------
+        // Stato
+        // ---------------------------------------------------------------------
+        let lang = localStorage.getItem("confessami.lang") || (navigator.language?.toLowerCase().startsWith("it") ? "it" : "en");
+        if (!I18N[lang]) lang = "it";
+
+        let engine = null;           // MLCEngine / WebWorkerMLCEngine instance
+        let activeWorker = null;     // Web Worker dedicato per non bloccare mai la UI
+        let engineState = "pending"; // pending | loading | ready | blocked | error | fallback
+        let generating = false;
+        let activeAbortController = null;
+        let chatSessionId = 0;       // invalida turni in corso se l'utente fa reset
+        let history = [];            // conversazione corrente [{role, content}]
+        let cardHideTimer = null;    // timer di scomparsa della card pronta
+
+        // Andamento temporale del download: la barra sale in modo fluido e
+        // realistico (~2.2 GB), senza dipendere dai callback grossolani di WebLLM.
+        const DL = { startTs: 0, estMs: 90_000, shown: 0 };
+        let dlTickTimer = null;
+        let quipTimer = null;
+        let quipIndex = 0;
+        let lastQuipTs = 0;
+
+        function showProgressQuip(force = false) {
+            const now = Date.now();
+            if (!force && now - lastQuipTs < 3600) return;
+            lastQuipTs = now;
+            const quips = I18N[lang].loadingQuips;
+            const size = String(activeModelId === MODEL_ID_F32 ? 2.9 : 2.2).replace(".", lang === "it" ? "," : ".");
+            $("modelPhase").textContent = quips[quipIndex++ % quips.length].replace("{size}", size);
+        }
+
+        const startDlTicker = () => {
+            if (dlTickTimer) return;
+            DL.startTs = Date.now();
+            quipIndex = 0;
+            lastQuipTs = 0;
+            showProgressQuip(true);
+            quipTimer = setInterval(() => {
+                if (engineState !== "loading") return;
+                showProgressQuip(true);
+            }, 3600);
+            dlTickTimer = setInterval(() => {
+                if (engineState !== "loading") return;
+                const elapsed = Date.now() - DL.startTs;
+                // ease-out: veloce all'inizio, rallenta verso la fine, mai 100%
+                const pct = Math.min(96, 96 * (1 - Math.exp(-2.6 * elapsed / DL.estMs)));
+                setProgress(pct);
+            }, 300);
+        };
+        const stopDlTicker = () => {
+            clearInterval(dlTickTimer); dlTickTimer = null;
+            clearInterval(quipTimer); quipTimer = null;
+        };
+        const resetProgressBaseline = () => { DL.shown = 0; };
+
+        const $ = (id) => document.getElementById(id);
+
+        // ---------------------------------------------------------------------
+        // Lingua / UI
+        // ---------------------------------------------------------------------
+        function applyLanguage() {
+            const t = I18N[lang];
+            document.documentElement.lang = t.docLang;
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (key === "footer") el.innerHTML = t.footerHTML;
+                else if (t[key]) el.textContent = t[key];
+            });
+            $("godQuote").textContent = t.godQuote;
+            $("newConfessionBtn").textContent = t.newSin;
+            $("confessionInput").placeholder = generating ? t.replyingPlaceholder : t.placeholder;
+            const btnLabel = generating ? t.abortBtn : t.send;
+            $("sendBtn").title = btnLabel;
+            $("sendBtn").setAttribute("aria-label", btnLabel);
+            document.querySelectorAll(".lang-btn").forEach(btn => {
+                const active = btn.dataset.lang === lang;
+                btn.classList.toggle("bg-slate-900", active);
+                btn.classList.toggle("text-white", active);
+                btn.classList.toggle("text-slate-500", !active);
+            });
+            renderModelCard();
+            updateEngineBadge();
+        }
+
+        window.setLanguage = function (l) {
+            if (l === lang || !I18N[l]) return;
+            lang = l;
+            localStorage.setItem("confessami.lang", lang);
+            applyLanguage();
+        };
+
+        // ---------------------------------------------------------------------
+        // Card di caricamento + progress bar
+        // ---------------------------------------------------------------------
+        function setProgress(pct, phaseText) {
+            // La barra non arretra mai: ticker e callback WebLLM possono solo avanzarla
+            const clamped = Math.max(Math.max(0, Math.min(100, pct)), DL.shown);
+            DL.shown = clamped;
+            $("modelProgressFill").style.width = clamped + "%";
+            $("modelPct").textContent = Math.round(clamped) + "%";
+            $("modelProgressBar").setAttribute("aria-valuenow", String(Math.round(clamped)));
+            if (phaseText !== undefined) $("modelPhase").textContent = phaseText;
+        }
+
+        function cardSubMessage() {
+            const useF32 = activeModelId === MODEL_ID_F32;
+            const gb = String(useF32 ? 2.9 : 2.2).replace(".", lang === "it" ? "," : ".");
+            return lang === "it"
+                ? `Circa ${gb} GB, una volta sola, poi resta sul tuo PC. Serve solo un po' di pazienza (e di umorismo).`
+                : `About ${gb} GB, just once, then it stays on your PC. Just bring a little patience (and some humour).`;
+        }
+
+        function renderModelCard() {
+            const t = I18N[lang];
+            const title = $("modelCardTitle"), sub = $("modelCardSub");
+            const actions = $("modelActions"), startBtn = $("startDownloadBtn"), fbBtn = $("fallbackBtn");
+            startBtn.classList.add("hidden");
+            fbBtn.classList.add("hidden");
+            actions.classList.remove("hidden");
+            actions.classList.add("flex");
+
+            switch (engineState) {
+                case "pending":
+                    title.textContent = t.cardDownloading;
+                    sub.textContent = cardSubMessage();
+                    startBtn.textContent = t.startBtn;
+                    startBtn.classList.remove("hidden");
+                    fbBtn.textContent = t.fallbackBtn;
+                    fbBtn.classList.remove("hidden");
+                    setProgress(0, t.phaseWaiting);
+                    break;
+                case "loading":
+                    title.textContent = t.cardDownloading;
+                    sub.textContent = cardSubMessage();
+                    break;
+                case "ready":
+                    title.textContent = t.cardReady;
+                    sub.textContent = t.cardSubReady;
+                    setProgress(100, "");
+                    actions.classList.add("hidden");
+                    if (!cardHideTimer) {
+                        cardHideTimer = setTimeout(() => $("modelCard")?.classList.add("hidden"), 1400);
+                    }
+                    break;
+                case "blocked":
+                    title.textContent = t.cardBlocked;
+                    sub.textContent = t.cardSubBlocked;
+                    fbBtn.textContent = t.fallbackBtn;
+                    fbBtn.classList.remove("hidden");
+                    setProgress(100, "");
+                    $("modelProgressFill").style.animation = "none";
+                    $("modelProgressFill").style.backgroundImage = "linear-gradient(90deg, rgb(148 163 184 / 0.7), rgb(148 163 184 / 0.9))";
+                    break;
+                case "error":
+                    title.textContent = t.cardError;
+                    sub.textContent = t.cardSubError;
+                    startBtn.textContent = t.retryBtn;
+                    startBtn.classList.remove("hidden");
+                    fbBtn.textContent = t.fallbackBtn;
+                    fbBtn.classList.remove("hidden");
+                    setProgress(100, "");
+                    break;
+                case "fallback":
+                    $("modelCard").classList.add("hidden");
+                    break;
+            }
+        }
+
+        function updateEngineBadge() {
+            const t = I18N[lang];
+            const badge = $("engineBadge"), dot = $("engineDot"), label = $("engineLabel");
+            if (engineState === "pending" || engineState === "blocked") { badge.classList.add("hidden"); return; }
+            badge.classList.remove("hidden");
+            badge.classList.add("inline-flex");
+            dot.className = "w-1.5 h-1.5 rounded-full";
+            if (engineState === "loading") {
+                dot.classList.add("bg-amber-400", "animate-pulse");
+                label.textContent = t.engineLoading;
+                badge.title = t.engineLoading;
+            } else if (engineState === "ready") {
+                dot.classList.add("bg-emerald-400");
+                label.textContent = t.engineLocal;
+                badge.title = t.engineLocal;
+            } else {
+                dot.classList.add("bg-slate-400");
+                label.textContent = t.engineBackup;
+                badge.title = t.engineBackup;
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // Motore WebLLM (eseguito in Web Worker per mantenere la UI a 60fps,
+        // con fallback trasparente sul main thread se il worker non è disponibile)
+        // ---------------------------------------------------------------------
+        function terminateActiveWorker() {
+            if (activeWorker) {
+                try { activeWorker.terminate(); } catch {}
+                activeWorker = null;
+            }
+        }
+
+        async function spawnWebLLMWorker() {
+            if (typeof Worker === "undefined") return null;
+            const workerCode = `
+                import * as webllm from "${WEBLLM_URL}";
+                const hasGpu = typeof navigator !== "undefined" && "gpu" in navigator;
+                if (!hasGpu) {
+                    self.postMessage({ __confessamiWorkerError: "no-gpu" });
+                } else {
+                    const handler = new webllm.WebWorkerMLCEngineHandler();
+                    self.onmessage = (msg) => { handler.onmessage(msg); };
+                    self.postMessage({ __confessamiWorkerReady: true });
+                }
+            `;
+            const blobUrl = URL.createObjectURL(new Blob([workerCode], { type: "text/javascript" }));
+            let worker;
+            try {
+                worker = new Worker(blobUrl, { type: "module" });
+            } catch {
+                URL.revokeObjectURL(blobUrl);
+                return null;
+            }
+
+            const ok = await new Promise((resolve) => {
+                const timer = setTimeout(() => finish(false), 6000);
+                const onMsg = (e) => {
+                    if (e.data?.__confessamiWorkerReady) finish(true);
+                    else if (e.data?.__confessamiWorkerError) finish(false);
+                };
+                const onErr = () => finish(false);
+                function finish(success) {
+                    clearTimeout(timer);
+                    worker.removeEventListener("message", onMsg);
+                    worker.removeEventListener("error", onErr);
+                    worker.removeEventListener("messageerror", onErr);
+                    URL.revokeObjectURL(blobUrl);
+                    resolve(success);
+                }
+                worker.addEventListener("message", onMsg);
+                worker.addEventListener("error", onErr);
+                worker.addEventListener("messageerror", onErr);
+            });
+
+            if (!ok) {
+                try { worker.terminate(); } catch {}
+                return null;
+            }
+            return worker;
+        }
+
+        async function detectWebGPU() {
+            try {
+                if (!("gpu" in navigator)) return null;
+                const adapter = await navigator.gpu.requestAdapter();
+                return adapter || null;
+            } catch { return null; }
+        }
+
+        function pickModelForAdapter(adapter) {
+            const hasF16 = adapter?.features?.has?.("shader-f16");
+            if (hasF16) return MODEL_ID;
+            // shader-f16 assente: q4f32 solo se WebLLM lo conosce davvero,
+            // altrimenti si torna al fallback locale.
+            const list = webllm.prebuiltAppConfig?.model_list || [];
+            return list.some(m => m.model_id === MODEL_ID_F32) ? MODEL_ID_F32 : null;
+        }
+
+        window.startEngine = async function () {
+            if (engineState === "loading") return;
+            engineState = "loading";
+            engine = null;
+            terminateActiveWorker();
+            resetProgressBaseline();
+
+            const phaseFor = (text) => {
+                const t = I18N[lang];
+                if (/download/i.test(text)) return t.phaseDownload;
+                if (/load|warm|jump|init/i.test(text)) return t.phaseWarmup;
+                if (/fetch|config|mlc-chat/i.test(text)) return t.phaseConfig;
+                return t.phaseInit;
+            };
+
+            renderModelCard();
+            updateEngineBadge();
+
+            const adapter = await detectWebGPU();
+            const modelId = adapter ? pickModelForAdapter(adapter) : null;
+            if (!modelId) {
+                engineState = "blocked";
+                renderModelCard();
+                updateEngineBadge();
+                return;
+            }
+            activeModelId = modelId;
+            renderModelCard();
+
+            startDlTicker();
+            const engineOpts = {
+                initProgressCallback: (p) => {
+                    const text = p.text || "";
+                    const pct = (p.progress || 0) * 100;
+                    if (/download/i.test(text)) {
+                        // Lo stato ruota con battute autoironiche; la barra
+                        // segue i callback reali di WebLLM, mai all'indietro.
+                        showProgressQuip();
+                        setProgress(Math.min(pct, 96));
+                        return;
+                    }
+                    if (/load|warm|jump|init/i.test(text)) {
+                        setProgress(Math.max(pct, 98), phaseFor(text));
+                        return;
+                    }
+                    showProgressQuip();
+                    setProgress(pct, phaseFor(text));
+                },
+                logLevel: "ERROR",
+                engineConfig: {
+                    gpuExecuteSec: 8,
+                    logLevel: "ERROR"
+                }
+            };
+
+            try {
+                const worker = await spawnWebLLMWorker();
+                if (worker) {
+                    try {
+                        activeWorker = worker;
+                        engine = await webllm.CreateWebWorkerMLCEngine(worker, activeModelId, engineOpts);
+                    } catch (workerErr) {
+                        console.warn("WebWorker WebLLM non disponibile, uso il main thread:", workerErr);
+                        terminateActiveWorker();
+                        engine = await webllm.CreateMLCEngine(activeModelId, engineOpts);
+                    }
+                } else {
+                    engine = await webllm.CreateMLCEngine(activeModelId, engineOpts);
+                }
+                stopDlTicker();
+                engineState = "ready";
+                renderModelCard();
+                updateEngineBadge();
+            } catch (err) {
+                console.error("WebLLM init fallita:", err);
+                terminateActiveWorker();
+                stopDlTicker();
+                engineState = "error";
+                renderModelCard();
+                updateEngineBadge();
+            }
+        };
+
+        window.enableFallback = function () {
+            engineState = "fallback";
+            $("modelCard").classList.add("hidden");
+            updateEngineBadge();
+        };
+
+        // Avvio automatico solo con WebGPU (il download pesante resta opt-in
+        // su browser senza GPU, dove mostriamo subito il percorso di riserva).
+        (async () => {
+            applyLanguage();
+            if (await detectWebGPU()) startEngine();
+            else { engineState = "blocked"; renderModelCard(); updateEngineBadge(); }
+        })();
+
+        // ---------------------------------------------------------------------
+        // Chat
+        // ---------------------------------------------------------------------
+        const isTouchDevice = () => window.matchMedia('(pointer: coarse)').matches;
+
+        let isComposing = false;   // evita invii durante gli accenti dei tastierini mobili
+        window.handleCompositionStart = () => { isComposing = true; };
+        window.handleCompositionEnd = () => { isComposing = false; };
+
+        // Segna quando l'ultimo Invio aveva Shift: il \n che ne deriva non è un "invia"
+        let shiftNewlinePending = false;
+
+        // Conta i \n presenti nell'input: solo i ritorni a capo *appena* comparsi
+        // contano come richiesta di inviare (da tastiera mobile o Shift+Invio)
+        let lastNewlineCount = 0;
+
+        function handleInput(el) {
+            // Su mobile molti tastierini inviano "Enter" come inserimento di \n:
+            // se n'è aggiunto uno nuovo e non era Shift, inviamo (comportamento ChatGPT).
+            // I \n già presenti (Shift+Invio) restano tranquelli al loro posto.
+            const nl = (el.value.match(/\n/g) || []).length;
+            if (!isComposing && !shiftNewlinePending && nl > lastNewlineCount) {
+                el.value = el.value.replace(/\n+$/, '');
+                lastNewlineCount = (el.value.match(/\n/g) || []).length;
+                if (el.value.trim()) {
+                    handleConfession(new Event('submit'));
+                    return;
+                }
+            } else {
+                lastNewlineCount = nl;
+            }
+            shiftNewlinePending = false;
+            el.style.height = 'auto';
+            const maxH = window.innerWidth < 640 ? 128 : 144;
+            el.style.height = Math.min(el.scrollHeight, maxH) + 'px';
+            updateSendButton(el.value);
+        }
+        window.handleInput = handleInput;
+
+        const SEND_ICON_SVG = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>`;
+        const STOP_ICON_SVG = `<svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="3" width="10" height="10" rx="2.5"/></svg>`;
+
+        function updateSendButton(val) {
+            if (generating) return;
+            $("sendBtn").disabled = !val.trim();
+        }
+
+        function setGeneratingUI(isGenerating) {
+            const btn = $("sendBtn");
+            const input = $("confessionInput");
+            const t = I18N[lang];
+            if (isGenerating) {
+                btn.type = "button";
+                btn.disabled = false;
+                btn.innerHTML = STOP_ICON_SVG;
+                btn.title = t.abortBtn;
+                btn.setAttribute("aria-label", t.abortBtn);
+                btn.classList.add("ring-4", "ring-amber-200/75", "cursor-pointer");
+                btn.onclick = () => abortGeneration();
+                input.placeholder = t.replyingPlaceholder;
+            } else {
+                btn.type = "submit";
+                btn.onclick = null;
+                btn.innerHTML = SEND_ICON_SVG;
+                btn.title = t.send;
+                btn.setAttribute("aria-label", t.send);
+                btn.classList.remove("ring-4", "ring-amber-200/75", "cursor-pointer");
+                input.placeholder = t.placeholder;
+                updateSendButton(input.value);
+            }
+        }
+
+        function abortGeneration() {
+            if (!generating) return;
+            activeAbortController?.abort();
+            try { engine?.interruptGenerate?.(); } catch {}
+        }
+
+        // Garantisce che il browser dipinga il messaggio inviato e l'indicatore
+        // prima di lanciare qualsiasi calcolo WebGPU/WASM
+        const waitForPaint = () => new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
+
+        function handleEnterKey(e) {
+            // Invio invia sempre (come ChatGPT/Gemini), Shift+Invio va a capo.
+            // Su mobile il pulsante tastiera emette InputEvent con data "\n":
+            // lo intercettiamo in handleInput e lo trasformiamo in invio
+            if (e.key === 'Enter') {
+                if (e.shiftKey) { shiftNewlinePending = true; return; } // inserimento naturale del capo
+                if (!isComposing) {
+                    e.preventDefault();
+                    if (!generating) handleConfession(e);
+                }
+            }
+        }
+        window.handleEnterKey = handleEnterKey;
+
+        window.handleConfession = async function (e) {
+            e.preventDefault();
+            const input = $("confessionInput");
+            const text = input.value.trim();
+            if (!text || generating) return;
+
+            const session = chatSessionId;
+
+            // Passa subito dalla vista iniziale alla chat minimale
+            $("welcomeScreen").classList.add('hidden');
+            $("chatScrollArea").classList.remove('hidden');
+            $("newConfessionBtn").classList.remove('hidden');
+
+            // Feedback immediato: messaggio utente + conferma invio + input svuotato
+            const userMsg = appendUserMessage(text);
+            history.push({ role: "user", content: text });
+
+            input.value = '';
+            input.style.height = 'auto';
+            lastNewlineCount = 0;
+
+            if (isTouchDevice()) input.blur();
+
+            generating = true;
+            const controller = new AbortController();
+            activeAbortController = controller;
+            setGeneratingUI(true);
+
+            // Indicatore vivo e animato che resta visibile finché non arriva il primo token
+            const turn = createAssistantTurn();
+            scrollToBottom(true);
+
+            // Lascia un frame al browser per disegnare subito la bollicina e il pulsante Stop
+            await waitForPaint();
+            if (session !== chatSessionId) return;
+
+            let reply = "";
+            let abortedTurn = false;
+            let hardError = false;
+            try {
+                if (engineState === "ready" && engine) {
+                    const res = await generateWithLLM(turn, controller);
+                    reply = res.text;
+                    abortedTurn = res.aborted;
+                } else {
+                    // Modello non pronto: risposta di riserva rapida e interrompibile
+                    await new Promise((resolve) => {
+                        const timer = setTimeout(resolve, 650);
+                        controller.signal.addEventListener("abort", () => {
+                            clearTimeout(timer);
+                            abortedTurn = true;
+                            resolve();
+                        }, { once: true });
+                    });
+                    if (!abortedTurn && session === chatSessionId) {
+                        reply = pickFallbackReply(lang);
+                        turn.setText(reply, false);
+                    }
+                }
+            } catch (err) {
+                console.error("Generazione fallita:", err);
+                hardError = true;
+                history.pop(); // errore duro: niente turno monco nella cronologia
+                if (session === chatSessionId) {
+                    turn.setText(I18N[lang].errorReply, false);
+                }
+            } finally {
+                turn.stopThinkingTimer();
+                userMsg.settleReceipt();
+                if (session === chatSessionId) {
+                    generating = false;
+                    activeAbortController = null;
+                    setGeneratingUI(false);
+                }
+            }
+
+            if (session !== chatSessionId) return;
+
+            if (!hardError) {
+                if (typeof reply === "string" && reply) {
+                    // Con "stop" il parziale resta a schermo ma non entra nel contesto
+                    if (!abortedTurn) history.push({ role: "assistant", content: reply });
+                } else {
+                    // Abort prima del primo token: teniamo la confessione visibile con nota discreta
+                    history.pop();
+                    turn.setAborted();
+                }
+            }
+            scrollToBottomIfNearBottom();
+        };
+
+        async function generateWithLLM(turn, controller, wrongReply = null) {
+            const t = I18N[lang];
+            // Stateless: BASE_MESSAGES (system + few-shot) seguiti solo
+            // dall'ultima confessione. Contesto 4K pulito, persona stabile,
+            // niente turni assistant tronchi nella cronologia del modello.
+            const currentUserMsg = [...history].reverse().find(m => m.role === "user")?.content || "";
+            const messages = [
+                ...t.baseMessages,
+                { role: "user", content: currentUserMsg }
+            ];
+            if (wrongReply) {
+                // Correzione in-line: mostriamo al modello la risposta sbagliata e
+                // gli chiediamo di rifarla nella lingua giusta
+                messages.push({ role: "assistant", content: wrongReply });
+                messages.push({ role: "user", content: lang === "it"
+                    ? "Mi hai risposto nella lingua sbagliata. Riformula ESATTAMENTE lo stesso concetto, ma solo in italiano perfetto."
+                    : "You replied in the wrong language. Restate EXACTLY the same idea, but only in perfect English." });
+            }
+
+            const startedAt = Date.now();
+            const createOpts = {
+                messages,
+                stream: true,
+                temperature: 0.8,
+                top_p: 0.9,
+                max_tokens: 150,
+                frequency_penalty: 0.4
+            };
+
+            let aborted = controller.signal.aborted;
+            const abortPromise = aborted
+                ? Promise.resolve("abort")
+                : new Promise(res => controller.signal.addEventListener("abort", () => { aborted = true; res("abort"); }, { once: true }));
+
+            let acc = "";
+            try {
+                const responsePromise = engine.chat.completions.create(createOpts);
+                const streamPromise = Symbol.asyncIterator in responsePromise
+                    ? Promise.resolve(responsePromise)
+                    : responsePromise;
+                streamPromise.catch(() => {}); // evita unhandled rejection in caso di abort
+                const resolved = await Promise.race([streamPromise, abortPromise]);
+                if (resolved === "abort" || controller.signal.aborted) {
+                    aborted = true;
+                } else {
+                    const it = resolved[Symbol.asyncIterator]();
+                    for (;;) {
+                        const step = await Promise.race([it.next(), abortPromise]);
+                        if (step === "abort" || controller.signal.aborted) { aborted = true; break; }
+                        if (step.done) break;
+                        const delta = step.value?.choices?.[0]?.delta?.content || "";
+                        if (!delta) continue;
+                        if (!acc) turn.startStreaming();
+                        acc += delta;
+                        turn.setText(acc, true);
+                        scrollToBottomIfNearBottom();
+                        // Salvagente: se il modello divaga, chiudiamo con garbo
+                        if (Date.now() - startedAt > 45000) { abortGeneration(); aborted = true; break; }
+                    }
+                }
+            } catch (err) {
+                if (controller.signal.aborted) {
+                    aborted = true;
+                } else if (!acc) {
+                    throw err;
+                }
+            }
+
+            let clean = acc
+                .replace(/<\/?think[^>]*>/gi, "")
+                .replace(/\*\*(.*?)\*\*/g, "$1")
+                .trim();
+            if (!clean) {
+                return { text: "", aborted };
+            }
+            turn.setText(clean, false);
+
+            // Lingua target = quella in cui l'utente ha scritto (rilevata dal suo
+            // ultimo messaggio), non il toggle UI: così la verifica non impazzisce
+            const lastUserMsg = [...history].reverse().find(m => m.role === "user")?.content || "";
+            const targetLang = detectLanguage(lastUserMsg);
+
+            // I modelli piccoli a volte rispondono nella lingua sbagliata o in
+            // balbettio: se il testo non sta in piedi, una sola richiesta di riscrittura
+            if (!aborted && !wrongReply && (isGibberish(clean) || !isInExpectedLanguage(clean, targetLang))) {
+                turn.setThinking(I18N[lang].retrying);
+                const retry = await generateWithLLM(turn, controller, clean);
+                if (retry.text && !isGibberish(retry.text) && isInExpectedLanguage(retry.text, targetLang)) return retry;
+                if (!retry.aborted) turn.setText(clean, false);
+            }
+
+            // Con "stop" il parziale resta a schermo ma non va nella cronologia
+            // del modello: niente turni assistant tronchi che WebLLM rifiuterebbe
+            return { text: clean, aborted };
+        }
+
+        // Euristiche di lingua: diacritici e parole tipiche dell'italiano vs inglesi.
+        function detectLanguage(text) {
+            const itStrong = (text.match(/[àèéìòù]/g) || []).length;
+            const itWords = (text.match(/\b(ch|gli|sono|hai|perch[eé]|anche|nella|della|un|mi|ti|che|quest[oa]|peccat|ho|fatto|perperò|ma)\b/gi) || []).length;
+            const enWords = (text.match(/\b(the|and|you|your|i|my|that's|it's|but|with|from|about|for|to|of)\b/gi) || []).length;
+            return (itStrong * 2 + itWords >= enWords) ? "it" : "en";
+        }
+
+        function isInExpectedLanguage(text, target) {
+            const itStrong = (text.match(/[àèéìòù]/g) || []).length;
+            const itWords = (text.match(/\b(ch|gli|sono|hai|perch[eé]|anche|nella|della|dell|un'|mi|ti|c[ho]e|quest[oa]|peccat)/gi) || []).length;
+            const enWords = (text.match(/\b(the|and|you|your|that's|it's|but|with|from|about|for)\b/gi) || []).length;
+            if (target === "it") return itStrong + itWords > 0;
+            return itStrong === 0 && enWords > 0;
+        }
+
+        // Rileva il balbettio dei modellini ("anglla", "singero", "ruoco"...):
+        // parole inventate con digrammi che l'italiano non produce (ng+cons.,
+        // cn, tl) o gruppi vocalici impossibili. Le parole vere, IT o EN che
+        // siano, rispettano sempre queste regole ortografiche.
+        // Limite accettato: il balbettio "morfologicamente plausibile" (singero,
+        // ruoco...) sfugge a qualsiasi euristica lessicale senza falsi allarmi su
+        // testo corretto; lo previene il modello grande (Hermes-3-Llama-3.2-3B), non il filtro.
+        function isGibberish(text) {
+            const words = text.toLowerCase().match(/[a-zàèéìòù']{2,}/g) || [];
+            if (words.length < 8) return false;
+            let bad = 0;
+            for (const w of words) {
+                if (/(ng[bdfghjklmpqrstvzxcw]|cn|tl|pn)/.test(w)) { bad++; continue; }
+                const vowelRuns = w.match(/[aeiouyàèéìòù]{3,}/g) || [];
+                if (vowelRuns.some(vr => !/^(aiu|uai|eau|eiu|oue)$/.test(vr))) bad++;
+            }
+            return bad / words.length > 0.15;
+        }
+
+        function appendUserMessage(text) {
+            const container = $("messagesContainer");
+            const wrapper = document.createElement('div');
+            wrapper.className = 'flex flex-col items-end msg-enter';
+
+            const bubble = document.createElement('div');
+            bubble.className = 'max-w-[85%] sm:max-w-[78%] px-4 sm:px-5 py-2.5 sm:py-3 rounded-3xl rounded-br-lg bg-white/95 border border-slate-200/70 shadow-sm text-slate-800 text-[15px] sm:text-base leading-relaxed whitespace-pre-wrap break-words';
+            bubble.textContent = text;
+
+            const receipt = document.createElement('span');
+            receipt.className = 'sent-confirm mt-1 mr-1.5 inline-flex items-center gap-1 text-[10.5px] font-medium text-emerald-600/85 transition-colors duration-500';
+            receipt.innerHTML = `<svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>${I18N[lang].sentLabel}</span>`;
+
+            wrapper.appendChild(bubble);
+            wrapper.appendChild(receipt);
+            container.appendChild(wrapper);
+
+            return {
+                node: wrapper,
+                settleReceipt: () => {
+                    receipt.classList.remove('text-emerald-600/85');
+                    receipt.classList.add('text-slate-400/70');
+                }
+            };
+        }
+
+        // Turno assistente unificato: parte in stato "thinking" vivo e animato,
+        // poi passa in-place allo streaming appena arriva il primo token (zero salti)
+        function createAssistantTurn() {
+            const container = $("messagesContainer");
+            const wrapper = document.createElement('div');
+            wrapper.className = 'flex items-start gap-2.5 justify-start msg-enter';
+            wrapper.innerHTML = `
+                <span class="turn-avatar mt-1 w-6 h-6 rounded-full bg-amber-100/90 border border-amber-300/80 flex items-center justify-center shrink-0 halo-thinking transition-all" aria-hidden="true">
+                    <span class="w-3 h-1 rounded-full border border-amber-500/90"></span>
+                </span>
+                <div class="turn-body min-w-0 flex-1 max-w-[88%] sm:max-w-[85%] py-0.5 text-[15px] sm:text-base text-slate-700 leading-relaxed break-words whitespace-pre-wrap"></div>
+            `;
+            container.appendChild(wrapper);
+
+            const avatar = wrapper.querySelector('.turn-avatar');
+            const body = wrapper.querySelector('.turn-body');
+            let stepTimers = [];
+
+            function clearTimers() {
+                stepTimers.forEach(clearTimeout);
+                stepTimers = [];
+            }
+
+            function renderThinking(labelText) {
+                avatar.classList.add('halo-thinking');
+                body.innerHTML = `
+                    <div class="inline-flex flex-col gap-2 py-0.5 max-w-full">
+                        <div class="flex items-center gap-2">
+                            <span class="thinking-label text-[13px] font-medium text-slate-500 transition-opacity duration-200"></span>
+                            <span class="flex items-center gap-1 shrink-0" aria-hidden="true">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 dot-1"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 dot-2"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 dot-3"></span>
+                            </span>
+                        </div>
+                        <div class="thinking-bar h-1.5 w-40 sm:w-52 rounded-full"></div>
+                    </div>
+                `;
+                body.querySelector('.thinking-label').textContent = labelText;
+            }
+
+            function startStepCycle() {
+                clearTimers();
+                const steps = I18N[lang].thinkingSteps || [I18N[lang].thinking];
+                renderThinking(steps[0]);
+                const delays = [900, 3200, 6500];
+                delays.forEach((ms, i) => {
+                    if (!steps[i + 1]) return;
+                    stepTimers.push(setTimeout(() => {
+                        const lbl = body.querySelector('.thinking-label');
+                        if (lbl) lbl.textContent = steps[i + 1];
+                    }, ms));
+                });
+            }
+
+            startStepCycle();
+
+            return {
+                node: wrapper,
+                stopThinkingTimer: clearTimers,
+                setThinking: (customLabel) => {
+                    clearTimers();
+                    renderThinking(customLabel || I18N[lang].thinking);
+                },
+                startStreaming: () => {
+                    clearTimers();
+                    avatar.classList.remove('halo-thinking');
+                },
+                setText: (txt, isStreaming = false) => {
+                    clearTimers();
+                    avatar.classList.remove('halo-thinking');
+                    body.innerHTML = formatBotText(txt) + (isStreaming ? '<span class="stream-caret" aria-hidden="true"></span>' : '');
+                },
+                setAborted: () => {
+                    clearTimers();
+                    avatar.classList.remove('halo-thinking');
+                    body.innerHTML = `<span class="text-[13px] italic text-slate-400">${I18N[lang].abortedNote}</span>`;
+                }
+            };
+        }
+
+        // Renders model output only; user input goes through textContent in appendUserMessage
+        function formatBotText(text) {
+            return text
+                .replace(/\*\*([^*\n]+?)\*\*/g, '<strong class="font-medium text-slate-900">$1</strong>')
+                .replace(/(^|\s)\*([^*\n]+)\*(?=\s|[.,;:!?]|$)/g, '$1<em>$2</em>')
+                .replace(/(^|\n)[•\-]\s+/g, '$1<span class="text-amber-500">•</span>&nbsp;')
+                .replace(/\*{1,2}/g, '')   // residui markdown: meglio puliti che brutti
+                .replace(/@Dio/g, '<button onclick="openGodModal()" class="text-sky-600 hover:underline active:text-sky-800 font-semibold cursor-pointer">@Dio</button>');
+        }
+
+        function scrollToBottom(instant = false) {
+            const area = $("chatScrollArea");
+            if (!area.classList.contains('hidden')) {
+                if (instant) area.scrollTop = area.scrollHeight;
+                else area.scrollTo({ top: area.scrollHeight, behavior: 'smooth' });
+            }
+        }
+
+        function scrollToBottomIfNearBottom() {
+            const area = $("chatScrollArea");
+            if (area.classList.contains('hidden')) return;
+            const distanceFromBottom = area.scrollHeight - area.scrollTop - area.clientHeight;
+            if (distanceFromBottom < 120) {
+                area.scrollTop = area.scrollHeight;
+            }
+        }
+
+        window.resetChat = function () {
+            chatSessionId++;
+            if (generating) {
+                abortGeneration();
+                generating = false;
+                activeAbortController = null;
+                setGeneratingUI(false);
+            }
+            $("messagesContainer").innerHTML = '';
+            history = [];
+            $("chatScrollArea").classList.add('hidden');
+            $("newConfessionBtn").classList.add('hidden');
+            $("welcomeScreen").classList.remove('hidden');
+            if (engineState === "ready") $("modelCard").classList.add("hidden");
+        };
+
+        window.openGodModal = function () {
+            const modal = $("godModal");
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeGodModal = function () {
+            const modal = $("godModal");
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.openInfoModal = function () {
+            const modal = $("infoModal");
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeInfoModal = function () {
+            const modal = $("infoModal");
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        // Chiudi i modal con ESC e mantieni lo scroll in fondo quando la tastiera mobile ridimensiona la vista
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeGodModal();
+                closeInfoModal();
+            }
+        });
+        window.addEventListener('beforeunload', terminateActiveWorker);
+
+        if (window.visualViewport) {
+            window.visualViewport.addEventListener('resize', () => {
+                scrollToBottom();
+            });
+        }
+    </script>
+</body>
+</html>
