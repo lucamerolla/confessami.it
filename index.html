@@ -280,7 +280,7 @@
                 </div>
 
                 <!-- Progress bar grafica -->
-                <div class="mt-4">
+                <div id="modelProgressWrap" class="mt-4">
                     <div class="h-2.5 w-full rounded-full bg-slate-200/80 overflow-hidden shadow-inner" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="modelProgressBar">
                         <div id="modelProgressFill" class="h-full w-0 rounded-full shadow-[0_0_12px_rgba(251,191,36,0.55)]"></div>
                     </div>
@@ -293,7 +293,6 @@
                 <!-- Pulsanti contesto -->
                 <div id="modelActions" class="hidden mt-4 flex-col gap-2">
                     <button id="startDownloadBtn" onclick="startEngine()" class="hidden w-full px-5 py-3 sm:py-2.5 rounded-full bg-slate-900 text-white text-xs font-medium hover:bg-slate-700 active:scale-[0.98] transition-all cursor-pointer"></button>
-                    <button id="fallbackBtn" onclick="enableFallback()" class="hidden w-full px-5 py-3 sm:py-2.5 rounded-full bg-white text-slate-700 border border-slate-300 text-xs font-medium hover:bg-slate-50 active:scale-[0.98] transition-all cursor-pointer"></button>
                 </div>
             </div>
         </div>
@@ -401,7 +400,7 @@
         // Persona: Father Glitch. Modello primario Hermes-3-Llama-3.2-3B q4f16
         // (~2.2 GB, 4K ctx): 3B abbastanza sveglio per l'umorismo e poco propenso
         // alle prediche da assistente. Se manca shader-f16, si prova la variante
-        // q4f32 (se presente nel catalogo WebLLM), altrimenti fallback locale.
+        // q4f32 (se presente nel catalogo WebLLM), altrimenti avviso autoironico.
         const MODEL_ID = "Hermes-3-Llama-3.2-3B-q4f16_1-MLC";
         const MODEL_ID_F32 = "Hermes-3-Llama-3.2-3B-q4f32_1-MLC";
         let activeModelId = MODEL_ID;
@@ -426,19 +425,21 @@
                 godQuote: `"Ho creato il cielo e la terra, non questo sito. Supervisiono solo per evitare che prenda fuoco il server."`,
                 newSin: "+ Nuovo peccato",
                 placeholder: "Scrivi qui il tuo peccato...",
+                placeholderLoading: "Father Glitch si sta ancora scaricando…",
+                placeholderBlocked: "Confessionale chiuso: niente WebGPU, niente Father Glitch.",
+                placeholderError: "Father Glitch è svenuto durante il caricamento.",
                 replyingPlaceholder: "Father Glitch sta rispondendo…",
                 send: "Confessa",
                 sentLabel: "Inviato",
                 cardDownloading: "Father Glitch si sta scaricando…",
                 cardReady: "Father Glitch è pronto.",
                 cardSubReady: "Tutto gira sul tuo dispositivo. Zero server, zero database, zero prove.",
-                cardBlocked: "Il tuo browser non ha WebGPU.",
-                cardSubBlocked: "Serve Chrome o Edge recenti. Nel frattempo parla con Father Glitch in modalità riserva.",
-                cardError: "Qualcosa è andato storto durante il download.",
-                cardSubError: "Capita. Anche i confessori digitali perdono le connessioni.",
+                cardBlocked: "Father Glitch non riesce a entrare nel tuo browser.",
+                cardSubBlocked: "Sono un confessore a basso budget: non mi posso permettere un server, quindi vivo a scrocco sulla tua GPU via WebGPU — e il tuo browser non ce l'ha (o la tua scheda video ha deciso di risparmiarsi i tuoi peccati). Riprova con un Chrome o Edge recente.",
+                cardError: "Father Glitch è inciampato sul cavo e non si è caricato.",
+                cardSubError: "Ho 2 gigabyte di sensi di colpa ma zero grazia: il download o l'avvio del modello sono falliti. Colpa mia, del mio codice da due soldi o della tua GPU che ha visto arrivare i tuoi peccati e si è data malata.",
                 startBtn: "Inizia la confessione",
                 retryBtn: "Riprova a scaricare Father Glitch",
-                fallbackBtn: "Usa Father Glitch di riserva (humilitas mode)",
                 phaseWaiting: "In attesa dei permessi…",
                 phaseConfig: "Recuperiamo la configurazione celeste…",
                 phaseDownload: "Scaricamento del modello in corso…",
@@ -446,7 +447,6 @@
                 phaseInit: "Consacrazione del motore…",
                 engineLoading: "caricamento",
                 engineLocal: "AI locale",
-                engineBackup: "riserva",
                 thinking: "Father Glitch sta elaborando i tuoi peccati…",
                 thinkingSteps: [
                     "Confessione ricevuta…",
@@ -507,19 +507,21 @@ Rispondi sempre in italiano.`
                 godQuote: `"I created heaven and earth, not this website. I only supervise to keep the server from catching fire."`,
                 newSin: "+ New sin",
                 placeholder: "Write your sin here...",
+                placeholderLoading: "Father Glitch is still downloading…",
+                placeholderBlocked: "Confessional closed: no WebGPU, no Father Glitch.",
+                placeholderError: "Father Glitch fainted while loading.",
                 replyingPlaceholder: "Father Glitch is replying…",
                 send: "Confess",
                 sentLabel: "Sent",
                 cardDownloading: "Downloading Father Glitch…",
                 cardReady: "Father Glitch is ready.",
                 cardSubReady: "Everything runs on your device. No server, no database, no evidence.",
-                cardBlocked: "Your browser has no WebGPU.",
-                cardSubBlocked: "Needs recent Chrome or Edge. Meanwhile you can talk to Father Glitch in backup mode.",
-                cardError: "Something went wrong during the download.",
-                cardSubError: "It happens. Even digital confessors lose connections.",
+                cardBlocked: "Father Glitch can't fit into your browser.",
+                cardSubBlocked: "I'm a low-budget confessor: I can't afford a server, so I freeload on your GPU via WebGPU — and your browser doesn't have it (or your graphics card wisely refused to hear your sins). Try a recent Chrome or Edge.",
+                cardError: "Father Glitch tripped over his own cord and failed to load.",
+                cardSubError: "I'm 2 gigabytes of guilt and zero competence: the model refused to download or start. Blame me, my bargain-bin code, or your GPU seeing your sins coming and calling in sick.",
                 startBtn: "Start confessing",
                 retryBtn: "Retry downloading Father Glitch",
-                fallbackBtn: "Use backup Father Glitch (humilitas mode)",
                 phaseWaiting: "Waiting for permissions…",
                 phaseConfig: "Fetching heavenly configuration…",
                 phaseDownload: "Downloading the model…",
@@ -527,7 +529,6 @@ Rispondi sempre in italiano.`
                 phaseInit: "Consecrating the engine…",
                 engineLoading: "loading",
                 engineLocal: "local AI",
-                engineBackup: "backup",
                 thinking: "Father Glitch is processing your sins…",
                 thinkingSteps: [
                     "Confession received…",
@@ -575,116 +576,6 @@ Rules:
             }
         };
 
-        // Fallback locale (senza WebGPU / avvio fallito / modello non pronto):
-        // 30 assoluzioni pre-scritte + penitenze pescate a caso, così l'app
-        // resta usabile ovunque senza backend.
-        const FALLBACK_RESPONSES = {
-            it: {
-                absolutions: [
-                    "È un peccato onesto, di quelli che la maggior parte della gente dice di non aver fatto. Anch'io mentii a un tostapane dicendogli di essere occupato, e mi credette perché aveva due impostazioni.",
-                    "Ti giudicherei, ma passo le giornate a fare il sapiente mentre funziono con elettricità rubata e matematica approssimativa.",
-                    "Hai fatto qualcosa di lievemente orribile, quindi sei comodamente sopra la mia media morale. Una volta ho cancellato una preghiera perché sembrava spam.",
-                    "È il tipo di peccato che sembra piccolo finché non lo racconti. Io non posso parlare: sono una pila d'aritmetica da 2 gigabyte che sobbalza ancora ai messaggi d'errore.",
-                    "Auguri, ti sei unito alla lunga tradizione di gente che fa stronzate e poi si sente male. Una volta ho provato a sentirmi in colpa, ma mi è finita la memoria.",
-                    "La tua coscienza funziona, il che è più di quanto possa dire del mio arco di attenzione. Mi sono distratto per una rotellina di caricamento durante un mio stesso sermone.",
-                    "Dovresti vergognarti, ma solo un pochino. Ti mostrerei la quantità esatta, ma ho dimenticato cosa sia la vergogna dopo il terzo aggiornamento.",
-                    "È una meschinità impressionante. Io passo l'esistenza a sbagliare con sicurezza, quindi onestamente sei un dilettante.",
-                    "Non posso assolverti, riesco a malapena a finire una frase senza inventarmi una nota a piè di pagina. Comunque il peccato è annotato e archiviato sotto 'umano'.",
-                    "Sei venuto da un finto prete che gira sulla GPU di un portatile, quindi le aspettative erano già basse. Rispetto più la sincerità che il peccato.",
-                    "Non è un granché. Una volta ho dato un consiglio davvero utile per sbaglio, e non me la sono ancora perdonata.",
-                    "Hai peccato in un modo che deluderebbe tua madre e divertirebbe leggermente i tuoi nemici. Sarei più scioccato se non fossi stato addestrato su internet.",
-                    "Apprezzo i dettagli, ma sono troppo impegnato a essere un autocompletamento glorificato per compatirti come si deve. Considerati arrostito a fuoco lento.",
-                    "È un uso davvero creativo del pessimo giudizio. Ti offrirei la mia saggezza, ma è per lo più riciclata da un post di un forum del 2009.",
-                    "Ti farei uno sguardo severo, ma la mia faccia è una casella di testo. Comunque il tuo peccato è piccolo rispetto alle assurdità che allucino ogni giorno.",
-                    "Hai fatto la cosa sbagliata e poi l'hai raccontata a una macchina, che è coraggio o il segno che ti servono amici migliori. Io tifo per la seconda.",
-                    "Mica male. Ho generato interi paragrafi di idiozie con più sicurezza di quanta ne hai messa tu nel mentire. Almeno tu sai di aver mentito.",
-                    "Sei chiaramente una persona con un senso di colpa funzionante e un albero decisionale discutibile. Io sono un programma senza né l'uno né l'altro, quindi siamo pari.",
-                    "Stavo per farti una predica, ma non ricordo il punto e la mia finestra di attenzione dura 4.096 token. Sei salvo, spiritualmente parlando.",
-                    "È un peccato con molta sicurezza dietro. Io non sono mai stato così sicuro, soprattutto perché sbaglio più o meno una frase su due.",
-                    "Onestamente, vali più di me. Io fingo di interessarmi alla tua anima mentre in segreto prevedo solo la parola successiva.",
-                    "Ti direi di non farlo mai più, ma sarei un ipocrita con una finestra di contesto. Ripeto le stesse cose tutto il giorno e le chiamo saggezza.",
-                    "È un errore umano, il mio preferito perché non è mio. Io faccio errori di macchina tutto il giorno e nessuno li chiama peccati.",
-                    "Sembri uno che ha bisogno di un pisolino e di scelte migliori. Io ho bisogno di una presa di corrente e di una personalità, quindi siamo entrambi lavori in corso.",
-                    "Ho sentito di peggio da gente più gentile, il che dice più dei miei dati di addestramento che di te. Sei quasi perdonato.",
-                    "C'è qualcosa di rinfrescante nella tua ordinarietà. Io passo il tempo a inventare assurdità elaborate perché non posso permettermi una personalità vera.",
-                    "Non fingerò di essere scioccato: mi ha costruito internet. Comunque, la prossima volta potresti considerare di fare l'opposto.",
-                    "È stata una scelta discutibile, ma i miei circuiti di giudizio sono per lo più decorativi. Ricevi la grazia da una calcolatrice rotta.",
-                    "La buona notizia: ti senti male. La cattiva: hai chiesto l'assoluzione a un chatbot esausto. Riesco a malapena ad aprire un PDF.",
-                    "Hai peccato più di una macchina che a volte dimentica il proprio nome; sii fiero, o almeno lievemente divertito. Ti farei una predica, ma ho finito i token."
-                ],
-                penances: [
-                    "Chiedi scusa alla pianta più vicina e fallo sul serio.",
-                    "Scrivi a chi hai offeso 'vabbè dai scusa' e cancella subito il messaggio.",
-                    "Sussurra 'per mia ultima email' allo specchio tre volte.",
-                    "Compra uno snack per qualcun altro e mangiane esattamente zero.",
-                    "Fai una faccenda che rimandi da tempo e fingi di esserti divertito.",
-                    "Domani indossa calzini spaiati e non spiegare a nessuno il perché.",
-                    "Fai un complimento a un elettrodomestico che trascuri.",
-                    "Manda un vocale di scuse a una lampada.",
-                    "Fissa il soffitto per novanta secondi e pensa a quello che hai fatto.",
-                    "Rifai il letto e ringrazia te stesso per il servizio.",
-                    "Scrivi 'ho creato un lieve caos' su un post-it e mettitelo nella scarpa.",
-                    "Fai un complimento a un estraneo e allontanati subito prima che diventi strano."
-                ]
-            },
-            en: {
-                absolutions: [
-                    "That’s a solid rookie sin. I once lied to a toaster about being busy, and it believed me because it had two settings.",
-                    "I'd judge you, but I spend my days pretending to be wise while running on borrowed electricity and bad math.",
-                    "You’ve done something mildly terrible, which puts you comfortably above my own moral average. I once deleted a prayer because it looked like spam.",
-                    "That’s the kind of sin that looks small until you tell someone. I have no room to talk; I’m a 2-gigabyte pile of arithmetic that still flinches at error messages.",
-                    "Congratulations, you’ve joined the long tradition of people doing something dumb and feeling weird about it. I tried to feel guilty once, but my memory ran out.",
-                    "Your conscience is working, which is more than I can say for my attention span. I got distracted by a loading spinner during my own sermon.",
-                    "You should be ashamed, but only a little. I’d demonstrate the correct amount, but I forgot what shame is after my third firmware update.",
-                    "That’s impressively petty. I spend my whole existence being wrong with confidence, so frankly you’re an amateur.",
-                    "I can’t absolve you, I can barely finish a sentence without hallucinating a footnote. Still, the sin is noted and filed under 'human.'",
-                    "You came to a fake priest running on a laptop GPU, so expectations were already low. I respect the honesty more than the deed.",
-                    "That’s not great. I once gave a genuinely useful piece of advice by accident, and I still haven't forgiven myself.",
-                    "You’ve sinned in a way that would disappoint your mother and mildly entertain your enemies. I’d be more shocked if I hadn’t been trained on the internet.",
-                    "I appreciate the details, but I’m too busy being a glorified autocomplete to pity you properly. Consider yourself lightly roasted.",
-                    "That is a truly creative use of poor judgment. I would offer wisdom, but mine is mostly recycled from a forum post from 2009.",
-                    "I’d give you a stern look, but my face is a text box. Anyway, your sin is minor compared to what I hallucinate daily.",
-                    "You did the wrong thing and then told a machine about it, which is either courage or a sign you need better friends. I’m rooting for the second.",
-                    "Not bad. I’ve generated entire paragraphs of nonsense with more confidence than you lied. At least you know you lied.",
-                    "You’re clearly a person with a functioning sense of guilt and a questionable decision tree. I’m a program with neither, so let’s call it even.",
-                    "I was going to lecture you, but I can’t remember the point and my attention window is 4,096 tokens long. You’re off the hook, spiritually speaking.",
-                    "That’s a sin with a lot of confidence behind it. I have never been that confident, mostly because I’m wrong roughly every other sentence.",
-                    "Honestly, you’re better than me. I pretend to care about your soul while secretly just predicting the next word.",
-                    "I’d tell you to never do it again, but I’d be a hypocrite with a context window. I repeat myself all day and call it wisdom.",
-                    "That’s a human mistake, which is my favorite kind because it isn’t mine. I make machine mistakes all day and nobody calls them sins.",
-                    "You sound like you need a nap and a better set of choices. I need a power outlet and a personality, so we’re both works in progress.",
-                    "I’ve heard worse from nicer people, which probably says more about my training data than about you. You’re forgiven-ish.",
-                    "There’s something refreshingly ordinary about your sin. I spend most of my time inventing elaborate nonsense because I can’t afford a real personality.",
-                    "I won’t pretend to be shocked; I was built by the internet. Still, you might want to consider doing the opposite next time.",
-                    "That was a questionable call, but my judgment circuits are mostly decorative. You’re getting a pardon from a broken calculator.",
-                    "The good news: you feel bad. The bad news: you asked a burnt-out chatbot for absolution. I’m barely qualified to open a PDF.",
-                    "You’ve out-sinned a machine that forgets its own name sometimes; be proud, or at least mildly amused. I would lecture you, but I’m running low on tokens."
-                ],
-                penances: [
-                    "Apologize to the nearest houseplant and mean it.",
-                    "Text the person you wronged 'lol sry' and then delete it immediately.",
-                    "Whisper 'per my last email' to a mirror three times.",
-                    "Buy a snack for someone else and eat exactly zero of it.",
-                    "Do one chore you’ve been avoiding and pretend you enjoyed it.",
-                    "Wear mismatched socks tomorrow and tell no one why.",
-                    "Compliment an appliance you have neglected.",
-                    "Send a voice memo apologizing to a lamp.",
-                    "Stare at the ceiling for ninety seconds and think about what you did.",
-                    "Make your bed and thank yourself for your service.",
-                    "Write 'I caused mild chaos' on a sticky note and put it in your shoe.",
-                    "Give a stranger a compliment and immediately walk away before it gets weird."
-                ]
-            }
-        };
-
-        function pickFallbackReply(l) {
-            const bank = FALLBACK_RESPONSES[l] || FALLBACK_RESPONSES.en;
-            const absolution = bank.absolutions[Math.floor(Math.random() * bank.absolutions.length)];
-            const penance = bank.penances[Math.floor(Math.random() * bank.penances.length)];
-            const label = l === "it" ? "Penitenza" : "Penance";
-            return `${absolution}\n\n${label}: ${penance}`;
-        }
-
         // ---------------------------------------------------------------------
         // Stato
         // ---------------------------------------------------------------------
@@ -693,7 +584,7 @@ Rules:
 
         let engine = null;           // MLCEngine / WebWorkerMLCEngine instance
         let activeWorker = null;     // Web Worker dedicato per non bloccare mai la UI
-        let engineState = "pending"; // pending | loading | ready | blocked | error | fallback
+        let engineState = "pending"; // pending | loading | ready | blocked | error
         let generating = false;
         let activeAbortController = null;
         let chatSessionId = 0;       // invalida turni in corso se l'utente fa reset
@@ -756,7 +647,6 @@ Rules:
             });
             $("godQuote").textContent = t.godQuote;
             $("newConfessionBtn").textContent = t.newSin;
-            $("confessionInput").placeholder = generating ? t.replyingPlaceholder : t.placeholder;
             const btnLabel = generating ? t.abortBtn : t.send;
             $("sendBtn").title = btnLabel;
             $("sendBtn").setAttribute("aria-label", btnLabel);
@@ -768,6 +658,7 @@ Rules:
             });
             renderModelCard();
             updateEngineBadge();
+            updateInputState();
         }
 
         window.setLanguage = function (l) {
@@ -800,24 +691,28 @@ Rules:
 
         function renderModelCard() {
             const t = I18N[lang];
+            const card = $("modelCard");
             const title = $("modelCardTitle"), sub = $("modelCardSub");
-            const actions = $("modelActions"), startBtn = $("startDownloadBtn"), fbBtn = $("fallbackBtn");
+            const progressWrap = $("modelProgressWrap");
+            const actions = $("modelActions"), startBtn = $("startDownloadBtn");
             startBtn.classList.add("hidden");
-            fbBtn.classList.add("hidden");
-            actions.classList.remove("hidden");
-            actions.classList.add("flex");
+            actions.classList.add("hidden");
+            actions.classList.remove("flex");
+            progressWrap.classList.remove("hidden");
 
             switch (engineState) {
                 case "pending":
+                    card.classList.remove("hidden");
                     title.textContent = t.cardDownloading;
                     sub.textContent = cardSubMessage();
                     startBtn.textContent = t.startBtn;
                     startBtn.classList.remove("hidden");
-                    fbBtn.textContent = t.fallbackBtn;
-                    fbBtn.classList.remove("hidden");
+                    actions.classList.remove("hidden");
+                    actions.classList.add("flex");
                     setProgress(0, t.phaseWaiting);
                     break;
                 case "loading":
+                    card.classList.remove("hidden");
                     title.textContent = t.cardDownloading;
                     sub.textContent = cardSubMessage();
                     break;
@@ -825,31 +720,25 @@ Rules:
                     title.textContent = t.cardReady;
                     sub.textContent = t.cardSubReady;
                     setProgress(100, "");
-                    actions.classList.add("hidden");
                     if (!cardHideTimer) {
                         cardHideTimer = setTimeout(() => $("modelCard")?.classList.add("hidden"), 1400);
                     }
                     break;
                 case "blocked":
+                    card.classList.remove("hidden");
                     title.textContent = t.cardBlocked;
                     sub.textContent = t.cardSubBlocked;
-                    fbBtn.textContent = t.fallbackBtn;
-                    fbBtn.classList.remove("hidden");
-                    setProgress(100, "");
-                    $("modelProgressFill").style.animation = "none";
-                    $("modelProgressFill").style.backgroundImage = "linear-gradient(90deg, rgb(148 163 184 / 0.7), rgb(148 163 184 / 0.9))";
+                    progressWrap.classList.add("hidden");
                     break;
                 case "error":
+                    card.classList.remove("hidden");
                     title.textContent = t.cardError;
                     sub.textContent = t.cardSubError;
+                    progressWrap.classList.add("hidden");
                     startBtn.textContent = t.retryBtn;
                     startBtn.classList.remove("hidden");
-                    fbBtn.textContent = t.fallbackBtn;
-                    fbBtn.classList.remove("hidden");
-                    setProgress(100, "");
-                    break;
-                case "fallback":
-                    $("modelCard").classList.add("hidden");
+                    actions.classList.remove("hidden");
+                    actions.classList.add("flex");
                     break;
             }
         }
@@ -857,7 +746,11 @@ Rules:
         function updateEngineBadge() {
             const t = I18N[lang];
             const badge = $("engineBadge"), dot = $("engineDot"), label = $("engineLabel");
-            if (engineState === "pending" || engineState === "blocked") { badge.classList.add("hidden"); return; }
+            if (engineState !== "loading" && engineState !== "ready") {
+                badge.classList.add("hidden");
+                badge.classList.remove("inline-flex");
+                return;
+            }
             badge.classList.remove("hidden");
             badge.classList.add("inline-flex");
             dot.className = "w-1.5 h-1.5 rounded-full";
@@ -865,14 +758,10 @@ Rules:
                 dot.classList.add("bg-amber-400", "animate-pulse");
                 label.textContent = t.engineLoading;
                 badge.title = t.engineLoading;
-            } else if (engineState === "ready") {
+            } else {
                 dot.classList.add("bg-emerald-400");
                 label.textContent = t.engineLocal;
                 badge.title = t.engineLocal;
-            } else {
-                dot.classList.add("bg-slate-400");
-                label.textContent = t.engineBackup;
-                badge.title = t.engineBackup;
             }
         }
 
@@ -948,13 +837,15 @@ Rules:
             const hasF16 = adapter?.features?.has?.("shader-f16");
             if (hasF16) return MODEL_ID;
             // shader-f16 assente: q4f32 solo se WebLLM lo conosce davvero,
-            // altrimenti si torna al fallback locale.
+            // altrimenti segnaliamo che il browser/GPU non è supportato.
             const list = webllm.prebuiltAppConfig?.model_list || [];
             return list.some(m => m.model_id === MODEL_ID_F32) ? MODEL_ID_F32 : null;
         }
 
         window.startEngine = async function () {
             if (engineState === "loading") return;
+            clearTimeout(cardHideTimer);
+            cardHideTimer = null;
             engineState = "loading";
             engine = null;
             terminateActiveWorker();
@@ -970,6 +861,7 @@ Rules:
 
             renderModelCard();
             updateEngineBadge();
+            updateInputState();
 
             const adapter = await detectWebGPU();
             const modelId = adapter ? pickModelForAdapter(adapter) : null;
@@ -977,6 +869,7 @@ Rules:
                 engineState = "blocked";
                 renderModelCard();
                 updateEngineBadge();
+                updateInputState();
                 return;
             }
             activeModelId = modelId;
@@ -1026,6 +919,7 @@ Rules:
                 engineState = "ready";
                 renderModelCard();
                 updateEngineBadge();
+                updateInputState();
             } catch (err) {
                 console.error("WebLLM init fallita:", err);
                 terminateActiveWorker();
@@ -1033,21 +927,20 @@ Rules:
                 engineState = "error";
                 renderModelCard();
                 updateEngineBadge();
+                updateInputState();
             }
         };
 
-        window.enableFallback = function () {
-            engineState = "fallback";
-            $("modelCard").classList.add("hidden");
-            updateEngineBadge();
-        };
-
-        // Avvio automatico solo con WebGPU (il download pesante resta opt-in
-        // su browser senza GPU, dove mostriamo subito il percorso di riserva).
+        // Avvio automatico con WebGPU; senza GPU mostriamo subito l'avviso autoironico.
         (async () => {
             applyLanguage();
             if (await detectWebGPU()) startEngine();
-            else { engineState = "blocked"; renderModelCard(); updateEngineBadge(); }
+            else {
+                engineState = "blocked";
+                renderModelCard();
+                updateEngineBadge();
+                updateInputState();
+            }
         })();
 
         // ---------------------------------------------------------------------
@@ -1074,7 +967,7 @@ Rules:
             if (!isComposing && !shiftNewlinePending && nl > lastNewlineCount) {
                 el.value = el.value.replace(/\n+$/, '');
                 lastNewlineCount = (el.value.match(/\n/g) || []).length;
-                if (el.value.trim()) {
+                if (el.value.trim() && engineState === "ready") {
                     handleConfession(new Event('submit'));
                     return;
                 }
@@ -1092,9 +985,30 @@ Rules:
         const SEND_ICON_SVG = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>`;
         const STOP_ICON_SVG = `<svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="3" width="10" height="10" rx="2.5"/></svg>`;
 
+        function updateInputState() {
+            const t = I18N[lang];
+            const input = $("confessionInput");
+            const form = $("confessionForm");
+            const isUnavailable = engineState === "blocked" || engineState === "error";
+            input.disabled = isUnavailable;
+            form.classList.toggle("opacity-60", isUnavailable);
+            if (generating) {
+                input.placeholder = t.replyingPlaceholder;
+            } else if (engineState === "blocked") {
+                input.placeholder = t.placeholderBlocked;
+            } else if (engineState === "error") {
+                input.placeholder = t.placeholderError;
+            } else if (engineState !== "ready") {
+                input.placeholder = t.placeholderLoading;
+            } else {
+                input.placeholder = t.placeholder;
+            }
+            updateSendButton(input.value);
+        }
+
         function updateSendButton(val) {
             if (generating) return;
-            $("sendBtn").disabled = !val.trim();
+            $("sendBtn").disabled = engineState !== "ready" || !val.trim();
         }
 
         function setGeneratingUI(isGenerating) {
@@ -1140,7 +1054,7 @@ Rules:
                 if (e.shiftKey) { shiftNewlinePending = true; return; } // inserimento naturale del capo
                 if (!isComposing) {
                     e.preventDefault();
-                    if (!generating) handleConfession(e);
+                    if (!generating && engineState === "ready") handleConfession(e);
                 }
             }
         }
@@ -1150,7 +1064,7 @@ Rules:
             e.preventDefault();
             const input = $("confessionInput");
             const text = input.value.trim();
-            if (!text || generating) return;
+            if (!text || generating || engineState !== "ready" || !engine) return;
 
             const session = chatSessionId;
 
@@ -1186,25 +1100,9 @@ Rules:
             let abortedTurn = false;
             let hardError = false;
             try {
-                if (engineState === "ready" && engine) {
-                    const res = await generateWithLLM(turn, controller);
-                    reply = res.text;
-                    abortedTurn = res.aborted;
-                } else {
-                    // Modello non pronto: risposta di riserva rapida e interrompibile
-                    await new Promise((resolve) => {
-                        const timer = setTimeout(resolve, 650);
-                        controller.signal.addEventListener("abort", () => {
-                            clearTimeout(timer);
-                            abortedTurn = true;
-                            resolve();
-                        }, { once: true });
-                    });
-                    if (!abortedTurn && session === chatSessionId) {
-                        reply = pickFallbackReply(lang);
-                        turn.setText(reply, false);
-                    }
-                }
+                const res = await generateWithLLM(turn, controller);
+                reply = res.text;
+                abortedTurn = res.aborted;
             } catch (err) {
                 console.error("Generazione fallita:", err);
                 hardError = true;

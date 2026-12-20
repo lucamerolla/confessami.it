@@ -19,7 +19,6 @@
 - **Responsive Chat UX:** Instant send receipts, progressive animated thinking states during prompt prefill, live token-by-token streaming with a blinking caret, and an integrated **Stop** button (`engine.interruptGenerate()`).
 - **Bilingual (IT / EN):** Instant language switch in the header (persisted in `localStorage`, auto-detected on first visit).
 - **One-Time Model Download & Cache:** Visual progress bar with self-deprecating loading quips; once downloaded (~2.2 GB), the model stays cached locally in your browser.
-- **Zero-Blocker Fallback Mode:** On browsers without WebGPU (or if model initialization fails), Father Glitch seamlessly falls back to 30 pre-written absolutions and randomized penances per language so the chat always works.
 - **Info & Privacy Modal:** Built-in disclaimer summarizing the experimental AS IS status, local-only privacy guarantees, and a direct link to this repository.
 
 ---
@@ -29,7 +28,7 @@
 Persona: **Father Glitch**, a burnt-out, deeply flawed digital confessor with dry wit, self-deprecation, and absurdly specific penances.
 
 - **Primary Model:** `Hermes-3-Llama-3.2-3B-q4f16_1-MLC` (~2.2 GB, 4K context, 4-bit `q4f16_1` quantization).
-- **Shader Compatibility:** If the GPU adapter does not expose `shader-f16`, the app checks for `Hermes-3-Llama-3.2-3B-q4f32_1-MLC` (~2.9 GB) in the WebLLM registry; otherwise it gracefully switches to backup mode.
+- **Shader Compatibility:** If the GPU adapter does not expose `shader-f16`, the app checks for `Hermes-3-Llama-3.2-3B-q4f32_1-MLC` (~2.9 GB) in the WebLLM registry; otherwise it displays a self-deprecating notice explaining that WebGPU support is required.
 - **Stateless Prompting:** Each turn sends `[...BASE_MESSAGES, { role: "user", content }]` (system rules + 2 few-shot examples in IT or EN) to keep the 4K context clean and the persona consistent.
 - **Generation Parameters:** `temperature: 0.8`, `top_p: 0.9`, `max_tokens: 150`, `frequency_penalty: 0.4`.
 - **Automatic Language / Gibberish Guard:** If a reply drifts into the wrong language or produces malformed words, it performs a single silent in-place rewrite.
@@ -74,7 +73,7 @@ HTTPS is provided automatically by all three platforms.
 
 ## Known Limitations
 
-- **Browser Support:** WebGPU currently works best in recent versions of **Chrome** and **Edge**. Browsers without WebGPU automatically use the local fallback mode.
+- **Browser Support:** WebGPU is required and currently works best in recent versions of **Chrome** and **Edge**. Browsers without WebGPU display a self-deprecating error message.
 - **First Load Time:** The initial model download is ~2.2 GB (cached in browser storage afterwards). Clearing site data/cache will require downloading it again.
 - **Hardware Dependent:** Prefill and token generation speed depend on your local GPU.
 
