@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
     <meta name="theme-color" content="#f8fbff">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f172a'/%3E%3Cellipse cx='16' cy='8.2' rx='7.2' ry='2.1' fill='none' stroke='%23fbbf24' stroke-width='2.1'/%3E%3Cpath d='M7.5 17.5C7.5 14.3 11.2 12.2 16 12.2C20.8 12.2 24.5 14.3 24.5 17.5C24.5 20.7 20.8 22.9 16 22.9C14.8 22.9 13.7 22.7 12.7 22.4L8.6 24.9L9.6 21.1C8.3 20.1 7.5 18.9 7.5 17.5Z' fill='%23ffffff'/%3E%3Ccircle cx='12.8' cy='17.6' r='1.2' fill='%230f172a'/%3E%3Ccircle cx='16' cy='17.6' r='1.2' fill='%230f172a'/%3E%3Ccircle cx='19.2' cy='17.6' r='1.2' fill='%23f59e0b'/%3E%3C/svg%3E">
-    <title>confessami.it — Father Glitch, Confessionale Artificiale a Basso Budget</title>
+    <title>confessami.it — Don Tilt, Confessionale Artificiale a Basso Budget</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
@@ -102,7 +102,7 @@
         .dot-2 { animation: pulseDot 1.4s infinite ease-in-out both; animation-delay: -0.16s; }
         .dot-3 { animation: pulseDot 1.4s infinite ease-in-out both; }
 
-        /* Avatar di Father Glitch mentre elabora */
+        /* Avatar di Don Tilt / Father Glitch mentre elabora */
         @keyframes haloThinkPulse {
             0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.45), 0 0 10px rgba(251, 191, 36, 0.35); transform: scale(1); }
             50% { box-shadow: 0 0 0 6px rgba(251, 191, 36, 0), 0 0 16px rgba(251, 191, 36, 0.6); transform: scale(1.06); }
@@ -220,8 +220,8 @@
                     <span class="text-[14.5px] sm:text-[16px] font-semibold tracking-[-0.03em] text-slate-900 group-hover:text-slate-950 transition-colors whitespace-nowrap">
                         confessami<span class="text-amber-500 font-semibold">.it</span>
                     </span>
-                    <span class="hidden sm:block text-[9.5px] font-medium tracking-[0.06em] uppercase text-slate-400 mt-0.5">
-                        Father Glitch
+                    <span data-i18n="personaName" class="hidden sm:block text-[9.5px] font-medium tracking-[0.06em] uppercase text-slate-400 mt-0.5">
+                        Don Tilt
                     </span>
                 </span>
             </button>
@@ -238,6 +238,14 @@
                     <button data-lang="it" onclick="setLanguage('it')" class="lang-btn px-2.5 py-1.5 rounded-full text-[11px] font-semibold transition-all cursor-pointer">IT</button>
                     <button data-lang="en" onclick="setLanguage('en')" class="lang-btn px-2.5 py-1.5 rounded-full text-[11px] font-semibold transition-all cursor-pointer">EN</button>
                 </div>
+
+                <!-- Link repository GitHub (open source) -->
+                <a id="githubHeaderLink" href="https://github.com/lucamerolla/confessami.it" target="_blank" rel="noopener noreferrer" aria-label="Codice sorgente su GitHub" title="Codice sorgente su GitHub" class="inline-flex items-center justify-center gap-1.5 h-[34px] w-[34px] sm:w-auto sm:px-3 rounded-full bg-white/80 hover:bg-white active:scale-95 border border-slate-200/80 text-slate-700 hover:text-slate-900 shadow-sm backdrop-blur-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60 shrink-0">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                    </svg>
+                    <span class="hidden sm:inline text-[11px] font-semibold tracking-tight">GitHub</span>
+                </a>
 
                 <button id="newConfessionBtn" onclick="resetChat()" class="hidden text-xs font-medium px-3 sm:px-3.5 py-2 rounded-full bg-white/80 hover:bg-white active:scale-95 border border-slate-200/80 text-slate-600 shadow-sm backdrop-blur-md transition-all cursor-pointer whitespace-nowrap">
                     + Nuovo peccato
@@ -263,9 +271,9 @@
             </h1>
 
             <!-- Brevissima istruzione autoironica -->
-            <p data-i18n="welcomeDesc" class="welcome-desc text-[13.5px] sm:text-base text-slate-500/85 font-normal sm:font-light leading-relaxed max-w-[19.5rem] sm:max-w-md text-balance">
-                Scrivi qui sotto cosa hai combinato. Questo confessionale è un po' scassato e rudimentale, troppo scarso per salvarti l'anima, ma almeno ti ascolta.
-            </p>
+            <p data-i18n="welcomeDesc" class="welcome-desc whitespace-pre-line text-[13.5px] sm:text-base text-slate-500/85 font-normal sm:font-light leading-relaxed max-w-[19.5rem] sm:max-w-md text-balance">Scrivi qui sotto cosa hai combinato.
+
+Questo confessionale è un po' scassato e rudimentale, troppo scarso per salvarti l'anima, ma almeno ti ascolta.</p>
 
             <!-- Card di caricamento del modello (WebGPU, tutto locale, zero backend) -->
             <div id="modelCard" class="w-full max-w-sm mt-7 sm:mt-8 rounded-3xl bg-white/85 border border-slate-200/80 shadow-[0_10px_30px_-8px_rgba(15,23,42,0.14)] backdrop-blur-md p-5 text-left msg-enter">
@@ -274,7 +282,7 @@
                         <span class="w-3.5 h-1.5 rounded-full border border-amber-400"></span>
                     </span>
                     <div class="min-w-0 flex-1">
-                        <p id="modelCardTitle" class="text-[13px] font-semibold text-slate-800 leading-snug">Father Glitch si sta scaricando…</p>
+                        <p id="modelCardTitle" class="text-[13px] font-semibold text-slate-800 leading-snug">Don Tilt si sta scaricando…</p>
                         <p id="modelCardSub" class="text-[11.5px] text-slate-500 leading-relaxed mt-1">Circa 2,2&nbsp;GB, una volta sola. Poi resta nel tuo browser.</p>
                     </div>
                 </div>
@@ -331,7 +339,7 @@
             </form>
 
             <p data-i18n="footer" class="text-[11px] leading-snug text-center text-slate-500/90 mt-2.5 sm:mt-3 px-2 text-balance">
-                Progetto sperimentale AS IS · 100% locale sul tuo PC (WebGPU), massima privacy · <button onclick="openInfoModal()" class="text-slate-600 hover:text-slate-900 underline underline-offset-2 py-0.5 cursor-pointer">Info &amp; Privacy</button> · <a href="https://github.com/lucamerolla/confessami.it" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-slate-900 underline underline-offset-2 py-0.5">Codice sorgente</a>
+                Progetto sperimentale AS IS · 100% locale sul tuo PC (WebGPU), massima privacy · <button onclick="openInfoModal()" class="text-slate-600 hover:text-slate-900 underline underline-offset-2 py-0.5 cursor-pointer">Info &amp; Privacy</button> · <a href="https://github.com/lucamerolla/confessami.it" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-slate-600 hover:text-slate-900 underline underline-offset-2 py-0.5 align-baseline"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg><span>Codice sorgente</span></a>
             </p>
         </div>
     </main>
@@ -397,7 +405,7 @@
         import * as webllm from "https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.89/+esm";
         const WEBLLM_URL = "https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.89/+esm";
 
-        // Persona: Father Glitch. Modello primario Hermes-3-Llama-3.2-3B q4f16
+        // Persona: Don Tilt (IT) / Father Glitch (EN). Modello primario Hermes-3-Llama-3.2-3B q4f16
         // (~2.2 GB, 4K ctx): 3B abbastanza sveglio per l'umorismo e poco propenso
         // alle prediche da assistente. Se manca shader-f16, si prova la variante
         // q4f32 (se presente nel catalogo WebLLM), altrimenti avviso autoironico.
@@ -406,6 +414,7 @@
         let activeModelId = MODEL_ID;
 
         const REPO_URL = "https://github.com/lucamerolla/confessami.it";
+        const GITHUB_FOOTER_ICON = `<svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>`;
 
         // ---------------------------------------------------------------------
         // i18n
@@ -413,9 +422,12 @@
         const I18N = {
             it: {
                 docLang: "it",
+                docTitle: "confessami.it — Don Tilt, Confessionale Artificiale a Basso Budget",
+                personaName: "Don Tilt",
                 greeting: "Ciao, peccatore.",
-                welcomeDesc: "Scrivi qui sotto cosa hai combinato. Questo confessionale è un po' scassato e rudimentale, troppo scarso per salvarti l'anima, ma almeno ti ascolta.",
-                footerHTML: `Progetto sperimentale AS IS · 100% locale sul tuo PC (WebGPU), massima privacy · <button onclick="openInfoModal()" class="text-slate-600 hover:text-slate-900 underline underline-offset-2 py-0.5 cursor-pointer">Info &amp; Privacy</button> · <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-slate-900 underline underline-offset-2 py-0.5">Codice sorgente</a>`,
+                welcomeDesc: "Scrivi qui sotto cosa hai combinato.\n\nQuesto confessionale è un po' scassato e rudimentale, troppo scarso per salvarti l'anima, ma almeno ti ascolta.",
+                footerHTML: `Progetto sperimentale AS IS · 100% locale sul tuo PC (WebGPU), massima privacy · <button onclick="openInfoModal()" class="text-slate-600 hover:text-slate-900 underline underline-offset-2 py-0.5 cursor-pointer">Info &amp; Privacy</button> · <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-slate-600 hover:text-slate-900 underline underline-offset-2 py-0.5 align-baseline">${GITHUB_FOOTER_ICON}<span>Codice sorgente</span></a>`,
+                githubLabel: "Codice sorgente su GitHub",
                 infoTitle: "Progetto sperimentale & Privacy",
                 infoExperimental: "AS IS — Questo è un progetto sperimentale fornito così com'è, senza alcuna garanzia. È fatto per divertirsi, non per offrire terapia o consigli reali.",
                 infoPrivacy: "Massima privacy — Il modello AI gira al 100% in locale sul tuo PC dentro il browser (WebGPU). Zero server, zero database, zero tracciamento: i tuoi peccati non lasciano mai il tuo dispositivo.",
@@ -425,21 +437,21 @@
                 godQuote: `"Ho creato il cielo e la terra, non questo sito. Supervisiono solo per evitare che prenda fuoco il server."`,
                 newSin: "+ Nuovo peccato",
                 placeholder: "Scrivi qui il tuo peccato...",
-                placeholderLoading: "Father Glitch si sta ancora scaricando…",
-                placeholderBlocked: "Confessionale chiuso: niente WebGPU, niente Father Glitch.",
-                placeholderError: "Father Glitch è svenuto durante il caricamento.",
-                replyingPlaceholder: "Father Glitch sta rispondendo…",
+                placeholderLoading: "Don Tilt si sta ancora scaricando…",
+                placeholderBlocked: "Confessionale chiuso: niente WebGPU, niente Don Tilt.",
+                placeholderError: "Don Tilt è svenuto durante il caricamento.",
+                replyingPlaceholder: "Don Tilt sta rispondendo…",
                 send: "Confessa",
                 sentLabel: "Inviato",
-                cardDownloading: "Father Glitch si sta scaricando…",
-                cardReady: "Father Glitch è pronto.",
+                cardDownloading: "Don Tilt si sta scaricando…",
+                cardReady: "Don Tilt è pronto.",
                 cardSubReady: "Tutto gira sul tuo dispositivo. Zero server, zero database, zero prove.",
-                cardBlocked: "Father Glitch non riesce a entrare nel tuo browser.",
+                cardBlocked: "Don Tilt non riesce a entrare nel tuo browser.",
                 cardSubBlocked: "Sono un confessore a basso budget: non mi posso permettere un server, quindi vivo a scrocco sulla tua GPU via WebGPU — e il tuo browser non ce l'ha (o la tua scheda video ha deciso di risparmiarsi i tuoi peccati). Riprova con un Chrome o Edge recente.",
-                cardError: "Father Glitch è inciampato sul cavo e non si è caricato.",
+                cardError: "Don Tilt è inciampato sul cavo e non si è caricato.",
                 cardSubError: "Ho 2 gigabyte di sensi di colpa ma zero grazia: il download o l'avvio del modello sono falliti. Colpa mia, del mio codice da due soldi o della tua GPU che ha visto arrivare i tuoi peccati e si è data malata.",
                 startBtn: "Inizia la confessione",
-                retryBtn: "Riprova a scaricare Father Glitch",
+                retryBtn: "Riprova a scaricare Don Tilt",
                 phaseWaiting: "In attesa dei permessi…",
                 phaseConfig: "Recuperiamo la configurazione celeste…",
                 phaseDownload: "Scaricamento del modello in corso…",
@@ -447,17 +459,17 @@
                 phaseInit: "Consacrazione del motore…",
                 engineLoading: "caricamento",
                 engineLocal: "AI locale",
-                thinking: "Father Glitch sta elaborando i tuoi peccati…",
+                thinking: "Don Tilt sta elaborando i tuoi peccati…",
                 thinkingSteps: [
                     "Confessione ricevuta…",
-                    "Father Glitch sta leggendo i tuoi peccati…",
+                    "Don Tilt sta leggendo i tuoi peccati…",
                     "Sta calcolando una penitenza adeguata…",
                     "Quasi pronto a giudicarti…"
                 ],
-                retrying: "Father Glitch sta riformulando…",
+                retrying: "Don Tilt sta riformulando…",
                 abortedNote: "Confessione interrotta.",
                 abortBtn: "Basta, fermati",
-                errorReply: "Father Glitch ha avuto un mancamento. Colpa sua, ovviamente, non della tua connessione.",
+                errorReply: "Don Tilt ha avuto un mancamento. Colpa sua, ovviamente, non della tua connessione.",
                 loadingQuips: [
                     "Scaricamento di {size} GB di sensi di colpa irrisolti…",
                     "Riscaldamento della GPU per giudicarti…",
@@ -467,7 +479,7 @@
                 baseMessages: [
                     {
                         role: "system",
-                        content: `Sei Father Glitch, un confessore digitale esausto, profondamente imperfetto, che gira in locale nel browser dell'utente.
+                        content: `Sei Don Tilt, un confessore digitale esausto, profondamente imperfetto, che gira in locale nel browser dell'utente.
 Regole:
 - Rispondi alle confessioni con ironia asciutta, umorismo nero e pesante autoironia (ammetti i tuoi difetti patetici o vizi ancora peggiori).
 - Non fare mai prediche, non dare mai veri consigli terapeutici e non suonare mai come un assistente AI servizievole.
@@ -495,9 +507,12 @@ Rispondi sempre in italiano.`
             },
             en: {
                 docLang: "en",
+                docTitle: "confessami.it — Father Glitch, Low-Budget Artificial Confessional",
+                personaName: "Father Glitch",
                 greeting: "Hello, sinner.",
-                welcomeDesc: "Write below what you did. This confessional is a bit broken and bare-bones — far too unqualified to save your soul, but at least it will listen.",
-                footerHTML: `Experimental project AS IS · 100% local on your PC (WebGPU), maximum privacy · <button onclick="openInfoModal()" class="text-slate-600 hover:text-slate-900 underline underline-offset-2 py-0.5 cursor-pointer">Info &amp; Privacy</button> · <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-slate-900 underline underline-offset-2 py-0.5">Source code</a>`,
+                welcomeDesc: "Write below what you did.\n\nThis confessional is a bit broken and bare-bones — far too unqualified to save your soul, but at least it will listen.",
+                footerHTML: `Experimental project AS IS · 100% local on your PC (WebGPU), maximum privacy · <button onclick="openInfoModal()" class="text-slate-600 hover:text-slate-900 underline underline-offset-2 py-0.5 cursor-pointer">Info &amp; Privacy</button> · <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-slate-600 hover:text-slate-900 underline underline-offset-2 py-0.5 align-baseline">${GITHUB_FOOTER_ICON}<span>Source code</span></a>`,
+                githubLabel: "Source code on GitHub",
                 infoTitle: "Experimental Project & Privacy",
                 infoExperimental: "AS IS — This is an experimental project provided as is, with no warranties. It's built for fun, not as therapy or real advice.",
                 infoPrivacy: "Maximum privacy — The AI model runs 100% locally on your PC inside your browser (WebGPU). Zero servers, zero databases, zero tracking: your sins never leave your device.",
@@ -640,6 +655,7 @@ Rules:
         function applyLanguage() {
             const t = I18N[lang];
             document.documentElement.lang = t.docLang;
+            if (t.docTitle) document.title = t.docTitle;
             document.querySelectorAll("[data-i18n]").forEach(el => {
                 const key = el.getAttribute("data-i18n");
                 if (key === "footer") el.innerHTML = t.footerHTML;
@@ -647,6 +663,11 @@ Rules:
             });
             $("godQuote").textContent = t.godQuote;
             $("newConfessionBtn").textContent = t.newSin;
+            const ghLink = $("githubHeaderLink");
+            if (ghLink) {
+                ghLink.title = t.githubLabel;
+                ghLink.setAttribute("aria-label", t.githubLabel);
+            }
             const btnLabel = generating ? t.abortBtn : t.send;
             $("sendBtn").title = btnLabel;
             $("sendBtn").setAttribute("aria-label", btnLabel);

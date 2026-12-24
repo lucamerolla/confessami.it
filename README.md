@@ -1,4 +1,4 @@
-# confessami.it — Father Glitch
+# confessami.it — Don Tilt / Father Glitch
 
 > **Experimental project (AS IS)** · 100% client-side AI confessional running **entirely on your local PC** inside your browser via [WebLLM](https://webllm.mlc.ai) & WebGPU.  
 > **Maximum privacy:** no backend, no database, no analytics — your sins never leave your browser. All you need is a little patience while the model loads, and hopefully a sense of humour.
@@ -25,7 +25,7 @@
 
 ## Model & Prompting
 
-Persona: **Father Glitch**, a burnt-out, deeply flawed digital confessor with dry wit, self-deprecation, and absurdly specific penances.
+Persona: **Father Glitch** (EN) / **Don Tilt** (IT), a burnt-out, deeply flawed digital confessor with dry wit, self-deprecation, and absurdly specific penances.
 
 - **Primary Model:** `Hermes-3-Llama-3.2-3B-q4f16_1-MLC` (~2.2 GB, 4K context, 4-bit `q4f16_1` quantization).
 - **Shader Compatibility:** If the GPU adapter does not expose `shader-f16`, the app checks for `Hermes-3-Llama-3.2-3B-q4f32_1-MLC` (~2.9 GB) in the WebLLM registry; otherwise it displays a self-deprecating notice explaining that WebGPU support is required.
@@ -81,4 +81,4 @@ HTTPS is provided automatically by all three platforms.
 
 ## Disclaimer (AS IS)
 
-This is an **experimental project provided "AS IS"**, without warranty of any kind. It is meant strictly for entertainment and humour — Father Glitch is not a priest, therapist, or reliable source of advice.
+This is an **experimental project provided "AS IS"**, without warranty of any kind. It is meant strictly for entertainment and humour — Father Glitch / Don Tilt is not a priest, therapist, or reliable source of advice.
